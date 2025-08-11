@@ -160,7 +160,7 @@ func findRepeatingWords(in text : String) -> Dictionary<String, Int> {
             
             tempWord.append(character)
             
-        }else {
+        } else {
             
             words.append(tempWord)
             
