@@ -1,84 +1,5 @@
 import UIKit
 
-var greeting = "Hello, playground"
-var x = 2
-greeting = "Merhaba, dünya"
-x = 3
-
-let köroğlu = ""
-let 🐶 = "Köpek"
-let 🐝 = "Arı"
-let π = 3.14
-
-let icon = "\u{2764}"
-let icon2 = "\u{062A}"
-let icon3 = "\u{1f44d}"
-
-var y:Double = 2
-
-print(x, y)
-
-let a: Int = Int(-3.5)
-
-let version = 6
-
-print("Swift \(version) versiyonunu kullanıyorum.")
-
-let k = "Kelime"
-let m: Character = "m"
-
-// Tek satır yorum
-/*
- Çoklu yorum satırı
- */
-
-var name: String?
-name = "Muharrem"
-print(name ?? "Empty")
-
-name!.count
-
-for item in name! {
-    print(item)
-}
-
-let v1 = 16
-let v2 = 5
-
-if v1 > 13 {
-   print("Swift UI yazabilirsin")
-} else if v1 == 12 {
-   print("Swiftui için 1 sürüm bekle")
-} else {
-    print("Maalesef yazamazsın")
-}
-
-v1 > 13 ? print("Swiftui yazabilirsin") : print("SwiftUI için 1 sürüm bekle")
-
-//tuples
-let tuples = (404, "Not Found")
-print(tuples.0)
-print(tuples.1)
-
-//isimli tuples
-var namesTuples = (first: 1, middle: 2, last: 3)
-namesTuples.first
-namesTuples.last
-namesTuples.middle
-
-//sonradan değer belirtme
-var numberTuples: (optionalFirst:Int?, middle: String, last: Int)?
-numberTuples = (nil, "Merhaba", last: 1)
-numberTuples?.last
-
-//Soru: Merkezi (0,0) olan birim çemberi Swift kullanarak tanımlayınız
-typealias Circle = (center: (x: CGFloat, y: CGFloat), radius: CGFloat)
-
-var a1 = 3
-var b1 = 4
-
-(a1, b1) = (b1, a1)
-
 // MARK: ÖDEV SORULARI VE CEVAPLARI
 
 // MARK: - Soru 1
@@ -324,6 +245,87 @@ print(findLargestPrimeFactor(for: 13195))
  Yani Optional, jenerik (generic) bir enum’dur. Wrapped, opsiyonel değerin tuttuğu türdür (örneğin String, Int, vs).
  
  */
+
+// MARK: - DERS NOTLARI
+
+var greeting = "Hello, playground"
+var x = 2
+greeting = "Merhaba, dünya"
+x = 3
+
+let köroğlu = ""
+let 🐶 = "Köpek"
+let 🐝 = "Arı"
+let π = 3.14
+
+let icon = "\u{2764}"
+let icon2 = "\u{062A}"
+let icon3 = "\u{1f44d}"
+
+var y:Double = 2
+
+print(x, y)
+
+let a: Int = Int(-3.5)
+
+let version = 6
+
+print("Swift \(version) versiyonunu kullanıyorum.")
+
+let k = "Kelime"
+let m: Character = "m"
+
+// Tek satır yorum
+/*
+ Çoklu yorum satırı
+ */
+
+var name: String?
+name = "Muharrem"
+print(name ?? "Empty")
+
+name!.count
+
+for item in name! {
+    print(item)
+}
+
+let v1 = 16
+let v2 = 5
+
+if v1 > 13 {
+   print("Swift UI yazabilirsin")
+} else if v1 == 12 {
+   print("Swiftui için 1 sürüm bekle")
+} else {
+    print("Maalesef yazamazsın")
+}
+
+v1 > 13 ? print("Swiftui yazabilirsin") : print("SwiftUI için 1 sürüm bekle")
+
+//tuples
+let tuples = (404, "Not Found")
+print(tuples.0)
+print(tuples.1)
+
+//isimli tuples
+var namesTuples = (first: 1, middle: 2, last: 3)
+namesTuples.first
+namesTuples.last
+namesTuples.middle
+
+//sonradan değer belirtme
+var numberTuples: (optionalFirst:Int?, middle: String, last: Int)?
+numberTuples = (nil, "Merhaba", last: 1)
+numberTuples?.last
+
+//Soru: Merkezi (0,0) olan birim çemberi Swift kullanarak tanımlayınız
+typealias Circle = (center: (x: CGFloat, y: CGFloat), radius: CGFloat)
+
+var a1 = 3
+var b1 = 4
+
+(a1, b1) = (b1, a1)
 
 
 
