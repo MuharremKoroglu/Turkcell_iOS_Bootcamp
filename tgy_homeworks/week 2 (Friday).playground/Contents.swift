@@ -300,13 +300,13 @@ func toLimit(_ limit: Int, inMultiples: [Int]) -> Int {
  */
 
 func twoFer(name: String? = nil) -> String {
-
-  if let name {
-    return "One for \(name), one for me."
-  }
-  
-  return "One for you, one for me."
-  
+    
+    if let name, !name.isEmpty {
+        return "One for \(name), one for me."
+    }
+    
+    return "One for you, one for me."
+    
 }
 
 // MARK: - SORU 7 (Exercism - Reverse String)
