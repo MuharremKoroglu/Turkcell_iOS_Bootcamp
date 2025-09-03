@@ -7,6 +7,8 @@
 
 import UIKit
 
+
+
 class TableViewCustomCell : UITableViewCell {
     
     static let identifier = "CustomCell"
@@ -14,16 +16,27 @@ class TableViewCustomCell : UITableViewCell {
     let titleLabel = UILabel()
     let subtitleLabel = UILabel()
     let iconLabel = UILabel()
+    let detailButton = UIButton(type: .system)
     
     override init (style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
         titleLabel.translatesAutoresizingMaskIntoConstraints = false
         subtitleLabel.translatesAutoresizingMaskIntoConstraints = false
         iconLabel.translatesAutoresizingMaskIntoConstraints = false
+        detailButton.translatesAutoresizingMaskIntoConstraints = false
+        
+        detailButton.setTitle("View Detail", for: .normal)
+        
+        detailButton.addTarget(
+            self,
+            action: #selector(detailButtonTapped),
+            for: .touchUpInside
+        )
         
         contentView.addSubview(titleLabel)
         contentView.addSubview(subtitleLabel)
         contentView.addSubview(iconLabel)
+        contentView.addSubview(detailButton)
         
         iconLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor,constant: 8).isActive = true
         iconLabel.centerYAnchor.constraint(equalTo: contentView.centerYAnchor).isActive = true
@@ -35,6 +48,11 @@ class TableViewCustomCell : UITableViewCell {
         
         subtitleLabel.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 8).isActive = true
         subtitleLabel.leadingAnchor.constraint(equalTo: iconLabel.trailingAnchor, constant: 8).isActive = true
+        
+        detailButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8).isActive = true
+        detailButton.centerYAnchor.constraint(equalTo: contentView.centerYAnchor).isActive = true
+        
+        
     }
     
     required init?(coder: NSCoder) {
@@ -49,6 +67,10 @@ extension TableViewCustomCell {
         self.titleLabel.text = title
         self.subtitleLabel.text = subtitle
         self.iconLabel.text = icon
+    }
+    
+    @objc func detailButtonTapped() {
+        print(titleLabel.text ?? "VERİ ALINAMADI")
     }
     
 }

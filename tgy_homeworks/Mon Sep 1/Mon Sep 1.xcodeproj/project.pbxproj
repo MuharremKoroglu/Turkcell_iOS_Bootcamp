@@ -14,7 +14,7 @@
 		3BE0DD432E675B1500C0FEE6 /* Exceptions for "Mon Sep 1" folder in "Mon Sep 1" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				"App Files/Info.plist",
+				Info.plist,
 			);
 			target = 3BE0DD302E675B1300C0FEE6 /* Mon Sep 1 */;
 		};

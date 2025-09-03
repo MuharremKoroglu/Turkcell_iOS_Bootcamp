@@ -58,7 +58,8 @@ class TableViewController: UIViewController, UITableViewDelegate, UITableViewDat
         cell.configure(
             title: data[indexPath.row],
             subtitle: subdata[indexPath.row],
-            icon: images[indexPath.row]
+            icon: images[indexPath.row],
+        
         )
         
         return cell
