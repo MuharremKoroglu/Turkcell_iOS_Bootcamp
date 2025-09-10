@@ -1,0 +1,609 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3BCB417B2E718903009CD673 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41732E718903009CD673 /* AppDelegate.swift */; };
+		3BCB417C2E718903009CD673 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41762E718903009CD673 /* SceneDelegate.swift */; };
+		3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41772E718903009CD673 /* Ticketly.xcdatamodeld */; };
+		3BCB417E2E718903009CD673 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41782E718903009CD673 /* HomeViewController.swift */; };
+		3BCB417F2E718903009CD673 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BCB41742E718903009CD673 /* Assets.xcassets */; };
+		3BCB41942E719721009CD673 /* TicketsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41932E719721009CD673 /* TicketsViewController.swift */; };
+		3BCB41962E719734009CD673 /* ProfileViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41952E719734009CD673 /* ProfileViewController.swift */; };
+		3BCB419B2E719770009CD673 /* LaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB419A2E719770009CD673 /* LaunchViewController.swift */; };
+		3BCB419D2E719789009CD673 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB419C2E719789009CD673 /* LaunchView.swift */; };
+		3BCB41A12E719A77009CD673 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A02E719A70009CD673 /* UIView+Extension.swift */; };
+		3BCB41A62E71A1F4009CD673 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A52E71A1F4009CD673 /* OnboardingView.swift */; };
+		3BCB41A92E71A28E009CD673 /* OnboardingViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */; };
+		3BCB41AB2E71A372009CD673 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41AA2E71A372009CD673 /* OnboardingViewController.swift */; };
+		3BCB41AE2E71A52F009CD673 /* OnboardingType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */; };
+		3BCB41B12E720EAA009CD673 /* AppNavigationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41B02E720EAA009CD673 /* AppNavigationCoordinator.swift */; };
+		3BCB41D72E721BFD009CD673 /* OnboardingViewControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */; };
+		3BCB41DB2E722A68009CD673 /* MainTabBarController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41DA2E722A68009CD673 /* MainTabBarController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3BCB41582E7188D4009CD673 /* Ticketly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ticketly.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BCB41732E718903009CD673 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3BCB41742E718903009CD673 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3BCB41752E718903009CD673 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3BCB41762E718903009CD673 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		3BCB41782E718903009CD673 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		3BCB417A2E718903009CD673 /* Ticketly.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Ticketly.xcdatamodel; sourceTree = "<group>"; };
+		3BCB41932E719721009CD673 /* TicketsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TicketsViewController.swift; sourceTree = "<group>"; };
+		3BCB41952E719734009CD673 /* ProfileViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewController.swift; sourceTree = "<group>"; };
+		3BCB419A2E719770009CD673 /* LaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchViewController.swift; sourceTree = "<group>"; };
+		3BCB419C2E719789009CD673 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		3BCB41A02E719A70009CD673 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+		3BCB41A52E71A1F4009CD673 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewDelegate.swift; sourceTree = "<group>"; };
+		3BCB41AA2E71A372009CD673 /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
+		3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingType.swift; sourceTree = "<group>"; };
+		3BCB41B02E720EAA009CD673 /* AppNavigationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationCoordinator.swift; sourceTree = "<group>"; };
+		3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewControllerDelegate.swift; sourceTree = "<group>"; };
+		3BCB41DA2E722A68009CD673 /* MainTabBarController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainTabBarController.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3BCB41552E7188D4009CD673 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3BCB414F2E7188D4009CD673 = {
+			isa = PBXGroup;
+			children = (
+				3BCB41792E718903009CD673 /* Ticketly */,
+				3BCB41592E7188D4009CD673 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3BCB41592E7188D4009CD673 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41582E7188D4009CD673 /* Ticketly.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3BCB41792E718903009CD673 /* Ticketly */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41752E718903009CD673 /* Info.plist */,
+				3BCB41892E71898A009CD673 /* Core */,
+				3BCB41822E71892C009CD673 /* Utilities */,
+			);
+			path = Ticketly;
+			sourceTree = "<group>";
+		};
+		3BCB41822E71892C009CD673 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB419E2E719A64009CD673 /* Helpers */,
+				3BCB41832E718932009CD673 /* Resources */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		3BCB41832E718932009CD673 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41732E718903009CD673 /* AppDelegate.swift */,
+				3BCB41762E718903009CD673 /* SceneDelegate.swift */,
+				3BCB41742E718903009CD673 /* Assets.xcassets */,
+				3BCB41772E718903009CD673 /* Ticketly.xcdatamodeld */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3BCB41892E71898A009CD673 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41972E71974D009CD673 /* Launch */,
+				3BCB41A22E719E84009CD673 /* Onboarding */,
+				3BCB41D82E7229B8009CD673 /* Main */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3BCB418A2E718997009CD673 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB418C2E7189A1009CD673 /* View Controller */,
+				3BCB418B2E71899C009CD673 /* View */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		3BCB418B2E71899C009CD673 /* View */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		3BCB418C2E7189A1009CD673 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41782E718903009CD673 /* HomeViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCB418D2E7195CA009CD673 /* Tickets */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB418F2E7196E9009CD673 /* View Controller */,
+				3BCB41902E7196EF009CD673 /* View */,
+			);
+			path = Tickets;
+			sourceTree = "<group>";
+		};
+		3BCB418E2E7195D8009CD673 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41912E7196F8009CD673 /* View Controller */,
+				3BCB41922E7196FE009CD673 /* View */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		3BCB418F2E7196E9009CD673 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41932E719721009CD673 /* TicketsViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCB41902E7196EF009CD673 /* View */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		3BCB41912E7196F8009CD673 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41952E719734009CD673 /* ProfileViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCB41922E7196FE009CD673 /* View */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		3BCB41972E71974D009CD673 /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41982E719754009CD673 /* View Controller */,
+				3BCB41992E719764009CD673 /* View */,
+			);
+			path = Launch;
+			sourceTree = "<group>";
+		};
+		3BCB41982E719754009CD673 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB419A2E719770009CD673 /* LaunchViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCB41992E719764009CD673 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB419C2E719789009CD673 /* LaunchView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		3BCB419E2E719A64009CD673 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41AF2E720E8B009CD673 /* Coordinators */,
+				3BCB41AC2E71A517009CD673 /* Enums */,
+				3BCB41A72E71A278009CD673 /* Protocols */,
+				3BCB419F2E719A68009CD673 /* Extensions */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		3BCB419F2E719A68009CD673 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41A02E719A70009CD673 /* UIView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		3BCB41A22E719E84009CD673 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41A32E719EA0009CD673 /* View Controller */,
+				3BCB41A42E719EA7009CD673 /* View */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		3BCB41A32E719EA0009CD673 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41AA2E71A372009CD673 /* OnboardingViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCB41A42E719EA7009CD673 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41A52E71A1F4009CD673 /* OnboardingView.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		3BCB41A72E71A278009CD673 /* Protocols */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */,
+				3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */,
+			);
+			path = Protocols;
+			sourceTree = "<group>";
+		};
+		3BCB41AC2E71A517009CD673 /* Enums */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */,
+			);
+			path = Enums;
+			sourceTree = "<group>";
+		};
+		3BCB41AF2E720E8B009CD673 /* Coordinators */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41B02E720EAA009CD673 /* AppNavigationCoordinator.swift */,
+			);
+			path = Coordinators;
+			sourceTree = "<group>";
+		};
+		3BCB41D82E7229B8009CD673 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41D92E7229C2009CD673 /* MainTabBarController */,
+				3BCB418A2E718997009CD673 /* Home */,
+				3BCB418D2E7195CA009CD673 /* Tickets */,
+				3BCB418E2E7195D8009CD673 /* Profile */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		3BCB41D92E7229C2009CD673 /* MainTabBarController */ = {
+			isa = PBXGroup;
+			children = (
+				3BCB41DA2E722A68009CD673 /* MainTabBarController.swift */,
+			);
+			path = MainTabBarController;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3BCB41572E7188D4009CD673 /* Ticketly */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BCB416E2E7188D6009CD673 /* Build configuration list for PBXNativeTarget "Ticketly" */;
+			buildPhases = (
+				3BCB41542E7188D4009CD673 /* Sources */,
+				3BCB41552E7188D4009CD673 /* Frameworks */,
+				3BCB41562E7188D4009CD673 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Ticketly;
+			packageProductDependencies = (
+			);
+			productName = Ticketly;
+			productReference = 3BCB41582E7188D4009CD673 /* Ticketly.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3BCB41502E7188D4009CD673 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1640;
+				LastUpgradeCheck = 1640;
+				TargetAttributes = {
+					3BCB41572E7188D4009CD673 = {
+						CreatedOnToolsVersion = 16.4;
+					};
+				};
+			};
+			buildConfigurationList = 3BCB41532E7188D4009CD673 /* Build configuration list for PBXProject "Ticketly" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3BCB414F2E7188D4009CD673;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3BCB41592E7188D4009CD673 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3BCB41572E7188D4009CD673 /* Ticketly */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3BCB41562E7188D4009CD673 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCB417F2E718903009CD673 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3BCB41542E7188D4009CD673 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCB41962E719734009CD673 /* ProfileViewController.swift in Sources */,
+				3BCB419D2E719789009CD673 /* LaunchView.swift in Sources */,
+				3BCB417B2E718903009CD673 /* AppDelegate.swift in Sources */,
+				3BCB41A12E719A77009CD673 /* UIView+Extension.swift in Sources */,
+				3BCB41942E719721009CD673 /* TicketsViewController.swift in Sources */,
+				3BCB41AE2E71A52F009CD673 /* OnboardingType.swift in Sources */,
+				3BCB417C2E718903009CD673 /* SceneDelegate.swift in Sources */,
+				3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */,
+				3BCB41AB2E71A372009CD673 /* OnboardingViewController.swift in Sources */,
+				3BCB419B2E719770009CD673 /* LaunchViewController.swift in Sources */,
+				3BCB41DB2E722A68009CD673 /* MainTabBarController.swift in Sources */,
+				3BCB41D72E721BFD009CD673 /* OnboardingViewControllerDelegate.swift in Sources */,
+				3BCB41B12E720EAA009CD673 /* AppNavigationCoordinator.swift in Sources */,
+				3BCB41A92E71A28E009CD673 /* OnboardingViewDelegate.swift in Sources */,
+				3BCB41A62E71A1F4009CD673 /* OnboardingView.swift in Sources */,
+				3BCB417E2E718903009CD673 /* HomeViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3BCB416F2E7188D6009CD673 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ticketly/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = muharremkoroglu.Ticketly;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3BCB41702E7188D6009CD673 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Ticketly/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = muharremkoroglu.Ticketly;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3BCB41712E7188D6009CD673 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3BCB41722E7188D6009CD673 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.5;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BCB41532E7188D4009CD673 /* Build configuration list for PBXProject "Ticketly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BCB41712E7188D6009CD673 /* Debug */,
+				3BCB41722E7188D6009CD673 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BCB416E2E7188D6009CD673 /* Build configuration list for PBXNativeTarget "Ticketly" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BCB416F2E7188D6009CD673 /* Debug */,
+				3BCB41702E7188D6009CD673 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCVersionGroup section */
+		3BCB41772E718903009CD673 /* Ticketly.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				3BCB417A2E718903009CD673 /* Ticketly.xcdatamodel */,
+			);
+			currentVersion = 3BCB417A2E718903009CD673 /* Ticketly.xcdatamodel */;
+			path = Ticketly.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 3BCB41502E7188D4009CD673 /* Project object */;
+}
