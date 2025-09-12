@@ -20,9 +20,7 @@ class OnboardingViewController: UIViewController {
         
         setUpView()
         setUpConstraints()
-        
-        onboardingView.delegate = self
-        
+        setUpDelegates()
         updateOnboardingPage()
         
     }
@@ -66,6 +64,12 @@ private extension OnboardingViewController {
             onboardingView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
             
         ])
+        
+    }
+    
+    func setUpDelegates() {
+        
+        onboardingView.delegate = self
         
     }
     

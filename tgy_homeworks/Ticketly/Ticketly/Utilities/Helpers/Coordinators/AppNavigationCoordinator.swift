@@ -11,6 +11,7 @@ final class AppNavigationCoordinator {
     
     private let window: UIWindow
     private let userDefaults: UserDefaults
+    private var navigationController: UINavigationController?
     
     init(window: UIWindow, userDefaults: UserDefaults = .standard) {
         self.window = window
@@ -19,6 +20,10 @@ final class AppNavigationCoordinator {
     
     func start() {
         showLaunchScreen()
+    }
+    
+    func push(_ viewController: UIViewController) {
+        navigationController?.pushViewController(viewController, animated: true)
     }
     
 }
@@ -41,9 +46,10 @@ private extension AppNavigationCoordinator {
         let launchVC = LaunchViewController()
         
         window.rootViewController = launchVC
+        window.overrideUserInterfaceStyle = .light
         window.makeKeyAndVisible()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
             self?.decideInitialFlow()
         }
         
@@ -71,8 +77,13 @@ private extension AppNavigationCoordinator {
     
     func showMainApp() {
         
-        let mainVC = MainTabBarController()
-        setRootViewController(mainVC)
+        let homeNavigationController = UINavigationController(
+            rootViewController: HomeViewController(coordinator: self)
+        )
+        
+        navigationController = homeNavigationController
+        
+        setRootViewController(homeNavigationController)
         
     }
     

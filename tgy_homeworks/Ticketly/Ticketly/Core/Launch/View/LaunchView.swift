@@ -20,10 +20,7 @@ class LaunchView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         
-        translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = .white
-        
-        setUpViews()
+        setUpView()
         setUpConstraints()
         
     }
@@ -36,7 +33,10 @@ class LaunchView: UIView {
 
 private extension LaunchView {
     
-    func setUpViews() {
+    func setUpView() {
+        
+        translatesAutoresizingMaskIntoConstraints = false
+        backgroundColor = .white
         
         addSubViews(
             logoImageView

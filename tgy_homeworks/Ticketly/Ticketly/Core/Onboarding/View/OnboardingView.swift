@@ -67,17 +67,10 @@ class OnboardingView: UIView {
     override init(frame: CGRect) {
         super.init(frame: frame)
         
-        translatesAutoresizingMaskIntoConstraints = false
-        backgroundColor = .white
-        
-        setUpViews()
+        setUpView()
         setUpConstraints()
+        addActions()
         
-        continueButton.addTarget(
-            self,
-            action: #selector(didTapPrimaryButton),
-            for: .touchUpInside
-        )
     }
     
     required init?(coder: NSCoder) {
@@ -109,7 +102,10 @@ extension OnboardingView {
 
 private extension OnboardingView {
     
-    func setUpViews() {
+    func setUpView() {
+        
+        translatesAutoresizingMaskIntoConstraints = false
+        backgroundColor = .white
         
         addSubViews(
             illustrationImageView,
@@ -145,6 +141,16 @@ private extension OnboardingView {
             continueButton.centerXAnchor.constraint(equalTo: centerXAnchor)
             
         ])
+        
+    }
+    
+    func addActions() {
+        
+        continueButton.addTarget(
+            self,
+            action: #selector(didTapPrimaryButton),
+            for: .touchUpInside
+        )
         
     }
     
