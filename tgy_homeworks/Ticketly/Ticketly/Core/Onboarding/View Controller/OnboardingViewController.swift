@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol OnboardingViewControllerDelegate: AnyObject {
+    func onboardingDidFinish(_ controller: OnboardingViewController)
+}
+
 class OnboardingViewController: UIViewController {
     
     weak var delegate: OnboardingViewControllerDelegate?

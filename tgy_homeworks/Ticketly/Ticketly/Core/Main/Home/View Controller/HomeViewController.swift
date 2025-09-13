@@ -13,8 +13,14 @@ class HomeViewController: UIViewController {
     
     private let homeView = HomeView(frame: .zero)
     
-    init(coordinator: AppNavigationCoordinator?) {
+    private let viewModel: MainSharedViewModel
+    
+    init(
+        coordinator: AppNavigationCoordinator?,
+        viewModel: MainSharedViewModel
+    ) {
         self.coordinator = coordinator
+        self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -24,6 +30,9 @@ class HomeViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
         
         setUpView()
         setUpConstraints()
@@ -36,9 +45,27 @@ class HomeViewController: UIViewController {
 
 extension HomeViewController: HomeViewDelegate {
     
-    func didFinishBooking(_ view: HomeView) {
-        let vc = BusSelectionViewController(coordinator: coordinator)
+    func didFinishBooking(
+        tripType: TripType?,
+        departure: String?,
+        destination: String?,
+        departDate: Date?,
+        returnDate: Date?
+    ) {
+
+        viewModel.tripInformation.type = tripType
+        viewModel.tripInformation.departure = departure
+        viewModel.tripInformation.destination = destination
+        viewModel.tripInformation.departureDate = departDate
+        viewModel.tripInformation.returnDate = returnDate
+        
+        let vc = BusSelectionViewController(
+            coordinator: coordinator,
+            viewModel: viewModel
+        )
+        
         coordinator?.push(vc)
+        
     }
     
 }

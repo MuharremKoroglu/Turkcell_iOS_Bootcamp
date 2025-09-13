@@ -77,8 +77,14 @@ private extension AppNavigationCoordinator {
     
     func showMainApp() {
         
+        
+        let viewModel = MainSharedViewModel()
+        
         let homeNavigationController = UINavigationController(
-            rootViewController: HomeViewController(coordinator: self)
+            rootViewController: HomeViewController(
+                coordinator: self,
+                viewModel: viewModel
+            )
         )
         
         navigationController = homeNavigationController

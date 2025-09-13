@@ -11,8 +11,16 @@ class BusSelectionViewController: UIViewController {
     
     weak var coordinator: AppNavigationCoordinator?
     
-    init(coordinator: AppNavigationCoordinator?) {
+    private let busSelectionView = BusSelectionView(frame: .zero)
+    
+    private let viewModel: MainSharedViewModel
+    
+    init(
+        coordinator: AppNavigationCoordinator?,
+        viewModel: MainSharedViewModel
+    ) {
         self.coordinator = coordinator
+        self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -22,8 +30,48 @@ class BusSelectionViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
+        
+        setUpView()
+        setUpConstraints()
+        setUpDelegates()
+        
+        busSelectionView.configure(with: viewModel)
 
     }
     
+}
 
+extension BusSelectionViewController: BusSelectionViewDelegate {
+    
+    func didSelectBus(bus: BusModel) {
+        viewModel.tripInformation.bus = bus
+    }
+    
+}
+
+private extension BusSelectionViewController {
+    
+    func setUpView() {
+                
+        view.addSubview(busSelectionView)
+        
+    }
+    
+    func setUpConstraints() {
+        
+        NSLayoutConstraint.activate([
+            
+            busSelectionView.topAnchor.constraint(equalTo: view.topAnchor),
+            busSelectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            busSelectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            busSelectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+        ])
+        
+    }
+    
+    func setUpDelegates() {
+        busSelectionView.delegate = self
+    }
+    
 }

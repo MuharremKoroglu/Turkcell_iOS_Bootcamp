@@ -7,7 +7,17 @@
 
 import UIKit
 
-final class TripCardComponentView: UIView {
+protocol TripCardComponentViewDelegate: AnyObject {
+    func didTapBookNowButton(
+        tripType: TripType?,
+        departure: String?,
+        destination: String?,
+        departDate: Date?,
+        returnDate: Date?
+    )
+}
+
+class TripCardComponentView: UIView {
     
     weak var delegate: TripCardComponentViewDelegate?
         
@@ -123,6 +133,14 @@ final class TripCardComponentView: UIView {
         return textField
     }()
     
+    private let departDatePicker: UIDatePicker = {
+        let picker = UIDatePicker()
+        picker.datePickerMode = .date
+        picker.preferredDatePickerStyle = .wheels
+        picker.minimumDate = Date()
+        return picker
+    }()
+    
     private let departDateStack: UIStackView = {
         let stack = UIStackView()
         stack.translatesAutoresizingMaskIntoConstraints = false
@@ -153,7 +171,7 @@ final class TripCardComponentView: UIView {
         return textField
     }()
     
-    private let datePicker: UIDatePicker = {
+    private let returnDatePicker: UIDatePicker = {
         let picker = UIDatePicker()
         picker.datePickerMode = .date
         picker.preferredDatePickerStyle = .wheels
@@ -179,13 +197,21 @@ final class TripCardComponentView: UIView {
     }()
     
     private let bookNowButton: UIButton = {
-        let button = UIButton(type: .system)
+        var config = UIButton.Configuration.filled()
+        config.titleAlignment = .center
+        config.baseBackgroundColor = .customOrange
+        config.baseForegroundColor = .white
+        config.cornerStyle = .capsule
+        config.title = "Book Now"
+        config.contentInsets = NSDirectionalEdgeInsets(top: 14, leading: 32, bottom: 14, trailing: 32)
+        config.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { incoming in
+            var container = incoming
+            container.font = UIFont.boldSystemFont(ofSize: 18)
+            return container
+        }
+        
+        let button = UIButton(configuration: config, primaryAction: nil)
         button.translatesAutoresizingMaskIntoConstraints = false
-        button.setTitle("Book Now", for: .normal)
-        button.backgroundColor = .customOrange
-        button.setTitleColor(.white, for: .normal)
-        button.layer.cornerRadius = 8
-        button.titleLabel?.font = .boldSystemFont(ofSize: 16)
         button.isEnabled = false
         return button
     }()
@@ -248,9 +274,14 @@ extension TripCardComponentView: UITextFieldDelegate {
             let selectedCity = Constants.cities[selectedRow]
             activeTextField?.text = selectedCity
             
+        } else if activeTextField == departTextField {
+            
+            let selectedDate = DateFormatter.departAndReturnDateShortFormat.string(from: departDatePicker.date)
+            activeTextField?.text = selectedDate
+            
         } else {
             
-            let selectedDate = DateFormatter.departAndReturnDateFormat.string(from: datePicker.date)
+            let selectedDate = DateFormatter.departAndReturnDateShortFormat.string(from: returnDatePicker.date)
             activeTextField?.text = selectedDate
             
         }
@@ -317,9 +348,7 @@ private extension TripCardComponentView {
             locationChangerButtonContainerView.widthAnchor.constraint(equalTo: locationChangerButton.widthAnchor),
             locationChangerButton.centerXAnchor.constraint(equalTo: locationChangerButtonContainerView.centerXAnchor),
             locationChangerButton.centerYAnchor.constraint(equalTo: locationChangerButtonContainerView.centerYAnchor, constant: 10),
-            
-            bookNowButton.heightAnchor.constraint(equalToConstant: 48)
-            
+                        
         ])
         
     }
@@ -332,8 +361,8 @@ private extension TripCardComponentView {
         fromTextField.inputView = cityPicker
         toTextField.inputView = cityPicker
         
-        departTextField.inputView = datePicker
-        returnTextField.inputView = datePicker
+        departTextField.inputView = departDatePicker
+        returnTextField.inputView = returnDatePicker
         
         fromTextField.delegate = self
         toTextField.delegate = self
@@ -350,7 +379,13 @@ private extension TripCardComponentView {
             for: .valueChanged
         )
         
-        datePicker.addTarget(
+        departDatePicker.addTarget(
+            self,
+            action: #selector(dateChanged),
+            for: .valueChanged
+        )
+        
+        returnDatePicker.addTarget(
             self,
             action: #selector(dateChanged),
             for: .valueChanged
@@ -425,8 +460,15 @@ private extension TripCardComponentView {
     }
     
     @objc func dateChanged() {
+        
         guard let textField = activeTextField else { return }
-        textField.text = DateFormatter.departAndReturnDateFormat.string(from: datePicker.date)
+        
+        if textField == departTextField {
+            textField.text = DateFormatter.departAndReturnDateShortFormat.string(from: departDatePicker.date)
+        } else {
+            textField.text = DateFormatter.departAndReturnDateShortFormat.string(from: returnDatePicker.date)
+        }
+        
         textFieldsDidChange()
     }
     
@@ -441,7 +483,13 @@ private extension TripCardComponentView {
     }
     
     @objc func didBookNowButtonTap() {
-        delegate?.didTapBookNowButton(self)
+        delegate?.didTapBookNowButton(
+            tripType: TripType.allCases[tripTypeSegmented.selectedSegmentIndex],
+            departure: fromTextField.text,
+            destination: toTextField.text,
+            departDate: departDatePicker.date,
+            returnDate: returnDatePicker.date
+        )
     }
     
 }

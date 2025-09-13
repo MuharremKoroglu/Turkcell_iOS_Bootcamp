@@ -7,6 +7,16 @@
 
 import UIKit
 
+protocol HomeViewDelegate: AnyObject {
+    func didFinishBooking(
+        tripType: TripType?,
+        departure: String?,
+        destination: String?,
+        departDate: Date?,
+        returnDate: Date?
+    )
+}
+
 class HomeView: UIView {
     
     weak var delegate: HomeViewDelegate?
@@ -111,10 +121,23 @@ class HomeView: UIView {
 
 extension HomeView: TripCardComponentViewDelegate {
     
-    func didTapBookNowButton(_ view: TripCardComponentView) {
-        delegate?.didFinishBooking(self)
+    func didTapBookNowButton(
+        tripType: TripType?,
+        departure: String?,
+        destination: String?,
+        departDate: Date?,
+        returnDate: Date?
+    ) {
+        
+        delegate?.didFinishBooking(
+            tripType: tripType,
+            departure: departure,
+            destination: destination,
+            departDate: departDate,
+            returnDate: returnDate
+        )
     }
-    
+        
 }
 
 private extension HomeView {

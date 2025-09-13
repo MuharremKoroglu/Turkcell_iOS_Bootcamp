@@ -10,8 +10,12 @@
 		3B2E2BB22E73EE5E000AC948 /* TripCardComponentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BB12E73EE5E000AC948 /* TripCardComponentView.swift */; };
 		3B2E2BB42E73F5DB000AC948 /* EmptyTicketsComponentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BB32E73F5DB000AC948 /* EmptyTicketsComponentView.swift */; };
 		3B2E2BB92E74006C000AC948 /* BusSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BB82E74006C000AC948 /* BusSelectionViewController.swift */; };
-		3B2E2BBB2E74207B000AC948 /* TripCardComponentViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BBA2E74207B000AC948 /* TripCardComponentViewDelegate.swift */; };
-		3B2E2BBF2E74244C000AC948 /* HomeViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BBE2E74244C000AC948 /* HomeViewDelegate.swift */; };
+		3B2E2BD12E7459AC000AC948 /* TripModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD02E7459AC000AC948 /* TripModel.swift */; };
+		3B2E2BD32E7459EA000AC948 /* BusModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD22E7459EA000AC948 /* BusModel.swift */; };
+		3B2E2BD52E745A5C000AC948 /* BusType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD42E745A5C000AC948 /* BusType.swift */; };
+		3B2E2BD72E74C109000AC948 /* BusSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD62E74C109000AC948 /* BusSelectionView.swift */; };
+		3B2E2BD92E74C90D000AC948 /* BusTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD82E74C90D000AC948 /* BusTableViewCell.swift */; };
+		3B9ACCCD2E75ED7B00AD472D /* MainSharedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */; };
 		3BCB417B2E718903009CD673 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41732E718903009CD673 /* AppDelegate.swift */; };
 		3BCB417C2E718903009CD673 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41762E718903009CD673 /* SceneDelegate.swift */; };
 		3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41772E718903009CD673 /* Ticketly.xcdatamodeld */; };
@@ -21,11 +25,9 @@
 		3BCB419D2E719789009CD673 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB419C2E719789009CD673 /* LaunchView.swift */; };
 		3BCB41A12E719A77009CD673 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A02E719A70009CD673 /* UIView+Extension.swift */; };
 		3BCB41A62E71A1F4009CD673 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A52E71A1F4009CD673 /* OnboardingView.swift */; };
-		3BCB41A92E71A28E009CD673 /* OnboardingViewDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */; };
 		3BCB41AB2E71A372009CD673 /* OnboardingViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41AA2E71A372009CD673 /* OnboardingViewController.swift */; };
 		3BCB41AE2E71A52F009CD673 /* OnboardingType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */; };
 		3BCB41B12E720EAA009CD673 /* AppNavigationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41B02E720EAA009CD673 /* AppNavigationCoordinator.swift */; };
-		3BCB41D72E721BFD009CD673 /* OnboardingViewControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */; };
 		3BD3B6712E728F0E00FD15E6 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B6702E728F0E00FD15E6 /* HomeView.swift */; };
 		3BD3B6742E72A48800FD15E6 /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B6732E72A48800FD15E6 /* Constants.swift */; };
 		3BD3B6762E72B11D00FD15E6 /* DateFormatter+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B6752E72B11D00FD15E6 /* DateFormatter+Extension.swift */; };
@@ -38,8 +40,12 @@
 		3B2E2BB12E73EE5E000AC948 /* TripCardComponentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripCardComponentView.swift; sourceTree = "<group>"; };
 		3B2E2BB32E73F5DB000AC948 /* EmptyTicketsComponentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyTicketsComponentView.swift; sourceTree = "<group>"; };
 		3B2E2BB82E74006C000AC948 /* BusSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusSelectionViewController.swift; sourceTree = "<group>"; };
-		3B2E2BBA2E74207B000AC948 /* TripCardComponentViewDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripCardComponentViewDelegate.swift; sourceTree = "<group>"; };
-		3B2E2BBE2E74244C000AC948 /* HomeViewDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewDelegate.swift; sourceTree = "<group>"; };
+		3B2E2BD02E7459AC000AC948 /* TripModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripModel.swift; sourceTree = "<group>"; };
+		3B2E2BD22E7459EA000AC948 /* BusModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusModel.swift; sourceTree = "<group>"; };
+		3B2E2BD42E745A5C000AC948 /* BusType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusType.swift; sourceTree = "<group>"; };
+		3B2E2BD62E74C109000AC948 /* BusSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusSelectionView.swift; sourceTree = "<group>"; };
+		3B2E2BD82E74C90D000AC948 /* BusTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusTableViewCell.swift; sourceTree = "<group>"; };
+		3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSharedViewModel.swift; sourceTree = "<group>"; };
 		3BCB41582E7188D4009CD673 /* Ticketly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ticketly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BCB41732E718903009CD673 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		3BCB41742E718903009CD673 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -51,11 +57,9 @@
 		3BCB419C2E719789009CD673 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
 		3BCB41A02E719A70009CD673 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
 		3BCB41A52E71A1F4009CD673 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
-		3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewDelegate.swift; sourceTree = "<group>"; };
 		3BCB41AA2E71A372009CD673 /* OnboardingViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewController.swift; sourceTree = "<group>"; };
 		3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingType.swift; sourceTree = "<group>"; };
 		3BCB41B02E720EAA009CD673 /* AppNavigationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationCoordinator.swift; sourceTree = "<group>"; };
-		3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewControllerDelegate.swift; sourceTree = "<group>"; };
 		3BD3B6702E728F0E00FD15E6 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		3BD3B6732E72A48800FD15E6 /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
 		3BD3B6752E72B11D00FD15E6 /* DateFormatter+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateFormatter+Extension.swift"; sourceTree = "<group>"; };
@@ -80,6 +84,7 @@
 			children = (
 				3BCB418A2E718997009CD673 /* Home */,
 				3B2E2BB52E740025000AC948 /* Bus Selection */,
+				3B9ACCCB2E75ED6700AD472D /* Shared */,
 			);
 			path = Main;
 			sourceTree = "<group>";
@@ -113,8 +118,27 @@
 		3B2E2BB72E740054000AC948 /* View */ = {
 			isa = PBXGroup;
 			children = (
+				3B2E2BD62E74C109000AC948 /* BusSelectionView.swift */,
+				3B2E2BD82E74C90D000AC948 /* BusTableViewCell.swift */,
 			);
 			path = View;
+			sourceTree = "<group>";
+		};
+		3B2E2BCF2E745946000AC948 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				3B2E2BD02E7459AC000AC948 /* TripModel.swift */,
+				3B2E2BD22E7459EA000AC948 /* BusModel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		3B9ACCCB2E75ED6700AD472D /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 		3BCB414F2E7188D4009CD673 = {
@@ -138,6 +162,7 @@
 			children = (
 				3BCB41752E718903009CD673 /* Info.plist */,
 				3BCB41892E71898A009CD673 /* Core */,
+				3B2E2BCF2E745946000AC948 /* Models */,
 				3BCB41822E71892C009CD673 /* Utilities */,
 			);
 			path = Ticketly;
@@ -230,7 +255,6 @@
 				3BCB41AF2E720E8B009CD673 /* Coordinators */,
 				3BD3B6722E72A46B00FD15E6 /* Constants */,
 				3BCB41AC2E71A517009CD673 /* Enums */,
-				3BCB41A72E71A278009CD673 /* Protocols */,
 				3BCB419F2E719A68009CD673 /* Extensions */,
 			);
 			path = Helpers;
@@ -271,23 +295,13 @@
 			path = View;
 			sourceTree = "<group>";
 		};
-		3BCB41A72E71A278009CD673 /* Protocols */ = {
-			isa = PBXGroup;
-			children = (
-				3BCB41A82E71A28E009CD673 /* OnboardingViewDelegate.swift */,
-				3BCB41D62E721BFD009CD673 /* OnboardingViewControllerDelegate.swift */,
-				3B2E2BBA2E74207B000AC948 /* TripCardComponentViewDelegate.swift */,
-				3B2E2BBE2E74244C000AC948 /* HomeViewDelegate.swift */,
-			);
-			path = Protocols;
-			sourceTree = "<group>";
-		};
 		3BCB41AC2E71A517009CD673 /* Enums */ = {
 			isa = PBXGroup;
 			children = (
 				3BCB41AD2E71A52F009CD673 /* OnboardingType.swift */,
 				3BD3B6792E72E1C000FD15E6 /* TextFieldIconPositionType.swift */,
 				3BD3B67B2E72E4C200FD15E6 /* TripType.swift */,
+				3B2E2BD42E745A5C000AC948 /* BusType.swift */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -388,21 +402,23 @@
 				3BCB41AE2E71A52F009CD673 /* OnboardingType.swift in Sources */,
 				3BD3B67C2E72E4C200FD15E6 /* TripType.swift in Sources */,
 				3B2E2BB42E73F5DB000AC948 /* EmptyTicketsComponentView.swift in Sources */,
-				3B2E2BBF2E74244C000AC948 /* HomeViewDelegate.swift in Sources */,
+				3B2E2BD72E74C109000AC948 /* BusSelectionView.swift in Sources */,
 				3BCB417C2E718903009CD673 /* SceneDelegate.swift in Sources */,
 				3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */,
 				3B2E2BB92E74006C000AC948 /* BusSelectionViewController.swift in Sources */,
+				3B9ACCCD2E75ED7B00AD472D /* MainSharedViewModel.swift in Sources */,
 				3BCB41AB2E71A372009CD673 /* OnboardingViewController.swift in Sources */,
 				3BCB419B2E719770009CD673 /* LaunchViewController.swift in Sources */,
 				3BD3B67A2E72E1C000FD15E6 /* TextFieldIconPositionType.swift in Sources */,
-				3BCB41D72E721BFD009CD673 /* OnboardingViewControllerDelegate.swift in Sources */,
+				3B2E2BD52E745A5C000AC948 /* BusType.swift in Sources */,
 				3BCB41B12E720EAA009CD673 /* AppNavigationCoordinator.swift in Sources */,
 				3BD3B6762E72B11D00FD15E6 /* DateFormatter+Extension.swift in Sources */,
-				3BCB41A92E71A28E009CD673 /* OnboardingViewDelegate.swift in Sources */,
 				3BCB41A62E71A1F4009CD673 /* OnboardingView.swift in Sources */,
 				3B2E2BB22E73EE5E000AC948 /* TripCardComponentView.swift in Sources */,
-				3B2E2BBB2E74207B000AC948 /* TripCardComponentViewDelegate.swift in Sources */,
+				3B2E2BD32E7459EA000AC948 /* BusModel.swift in Sources */,
 				3BCB417E2E718903009CD673 /* HomeViewController.swift in Sources */,
+				3B2E2BD12E7459AC000AC948 /* TripModel.swift in Sources */,
+				3B2E2BD92E74C90D000AC948 /* BusTableViewCell.swift in Sources */,
 				3BD3B6742E72A48800FD15E6 /* Constants.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

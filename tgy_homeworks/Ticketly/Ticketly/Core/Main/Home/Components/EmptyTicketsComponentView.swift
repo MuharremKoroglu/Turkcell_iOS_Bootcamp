@@ -7,7 +7,7 @@
 
 import UIKit
 
-final class EmptyTicketsComponentView: UIView {
+class EmptyTicketsComponentView: UIView {
 
     private let iconImageView: UIImageView = {
         let imageView = UIImageView()

@@ -34,9 +34,9 @@ private extension LaunchViewController {
         NSLayoutConstraint.activate([
             
             launchView.topAnchor.constraint(equalTo: view.topAnchor),
-            launchView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             launchView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             launchView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            launchView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
         ])
         

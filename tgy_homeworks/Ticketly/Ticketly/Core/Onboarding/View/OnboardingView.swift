@@ -7,6 +7,10 @@
 
 import UIKit
 
+protocol OnboardingViewDelegate: AnyObject {
+    func didTapContinueButton(_ onboardingView: OnboardingView)
+}
+
 class OnboardingView: UIView {
     
     weak var delegate: OnboardingViewDelegate?
