@@ -16,6 +16,8 @@
 		3B2E2BD72E74C109000AC948 /* BusSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD62E74C109000AC948 /* BusSelectionView.swift */; };
 		3B2E2BD92E74C90D000AC948 /* BusTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B2E2BD82E74C90D000AC948 /* BusTableViewCell.swift */; };
 		3B9ACCCD2E75ED7B00AD472D /* MainSharedViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */; };
+		3B9ACCD42E761A4600AD472D /* SeatSelectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9ACCD32E761A4600AD472D /* SeatSelectionViewController.swift */; };
+		3B9ACCD62E761A5300AD472D /* SeatSelectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9ACCD52E761A5300AD472D /* SeatSelectionView.swift */; };
 		3BCB417B2E718903009CD673 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41732E718903009CD673 /* AppDelegate.swift */; };
 		3BCB417C2E718903009CD673 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41762E718903009CD673 /* SceneDelegate.swift */; };
 		3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3BCB41772E718903009CD673 /* Ticketly.xcdatamodeld */; };
@@ -34,6 +36,9 @@
 		3BD3B6782E72C25400FD15E6 /* UITextField+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B6772E72C25400FD15E6 /* UITextField+Extension.swift */; };
 		3BD3B67A2E72E1C000FD15E6 /* TextFieldIconPositionType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B6792E72E1C000FD15E6 /* TextFieldIconPositionType.swift */; };
 		3BD3B67C2E72E4C200FD15E6 /* TripType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BD3B67B2E72E4C200FD15E6 /* TripType.swift */; };
+		3BF4E2652E768D7300777B1C /* SeatModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF4E2642E768D7300777B1C /* SeatModel.swift */; };
+		3BF4E2672E768E5200777B1C /* GenderType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF4E2662E768E5200777B1C /* GenderType.swift */; };
+		3BF4E26B2E76980500777B1C /* SeatSelectionCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BF4E26A2E76980500777B1C /* SeatSelectionCollectionViewCell.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -46,6 +51,8 @@
 		3B2E2BD62E74C109000AC948 /* BusSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusSelectionView.swift; sourceTree = "<group>"; };
 		3B2E2BD82E74C90D000AC948 /* BusTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BusTableViewCell.swift; sourceTree = "<group>"; };
 		3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MainSharedViewModel.swift; sourceTree = "<group>"; };
+		3B9ACCD32E761A4600AD472D /* SeatSelectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeatSelectionViewController.swift; sourceTree = "<group>"; };
+		3B9ACCD52E761A5300AD472D /* SeatSelectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeatSelectionView.swift; sourceTree = "<group>"; };
 		3BCB41582E7188D4009CD673 /* Ticketly.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Ticketly.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3BCB41732E718903009CD673 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		3BCB41742E718903009CD673 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -66,6 +73,9 @@
 		3BD3B6772E72C25400FD15E6 /* UITextField+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UITextField+Extension.swift"; sourceTree = "<group>"; };
 		3BD3B6792E72E1C000FD15E6 /* TextFieldIconPositionType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextFieldIconPositionType.swift; sourceTree = "<group>"; };
 		3BD3B67B2E72E4C200FD15E6 /* TripType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripType.swift; sourceTree = "<group>"; };
+		3BF4E2642E768D7300777B1C /* SeatModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeatModel.swift; sourceTree = "<group>"; };
+		3BF4E2662E768E5200777B1C /* GenderType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenderType.swift; sourceTree = "<group>"; };
+		3BF4E26A2E76980500777B1C /* SeatSelectionCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeatSelectionCollectionViewCell.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -84,6 +94,7 @@
 			children = (
 				3BCB418A2E718997009CD673 /* Home */,
 				3B2E2BB52E740025000AC948 /* Bus Selection */,
+				3B9ACCD02E761A0D00AD472D /* Seat Selection */,
 				3B9ACCCB2E75ED6700AD472D /* Shared */,
 			);
 			path = Main;
@@ -129,6 +140,7 @@
 			children = (
 				3B2E2BD02E7459AC000AC948 /* TripModel.swift */,
 				3B2E2BD22E7459EA000AC948 /* BusModel.swift */,
+				3BF4E2642E768D7300777B1C /* SeatModel.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -139,6 +151,32 @@
 				3B9ACCCC2E75ED7B00AD472D /* MainSharedViewModel.swift */,
 			);
 			path = Shared;
+			sourceTree = "<group>";
+		};
+		3B9ACCD02E761A0D00AD472D /* Seat Selection */ = {
+			isa = PBXGroup;
+			children = (
+				3B9ACCD12E761A2700AD472D /* View Controller */,
+				3B9ACCD22E761A3100AD472D /* View */,
+			);
+			path = "Seat Selection";
+			sourceTree = "<group>";
+		};
+		3B9ACCD12E761A2700AD472D /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3B9ACCD32E761A4600AD472D /* SeatSelectionViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3B9ACCD22E761A3100AD472D /* View */ = {
+			isa = PBXGroup;
+			children = (
+				3B9ACCD52E761A5300AD472D /* SeatSelectionView.swift */,
+				3BF4E26A2E76980500777B1C /* SeatSelectionCollectionViewCell.swift */,
+			);
+			path = View;
 			sourceTree = "<group>";
 		};
 		3BCB414F2E7188D4009CD673 = {
@@ -302,6 +340,7 @@
 				3BD3B6792E72E1C000FD15E6 /* TextFieldIconPositionType.swift */,
 				3BD3B67B2E72E4C200FD15E6 /* TripType.swift */,
 				3B2E2BD42E745A5C000AC948 /* BusType.swift */,
+				3BF4E2662E768E5200777B1C /* GenderType.swift */,
 			);
 			path = Enums;
 			sourceTree = "<group>";
@@ -394,6 +433,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3B9ACCD62E761A5300AD472D /* SeatSelectionView.swift in Sources */,
 				3BCB419D2E719789009CD673 /* LaunchView.swift in Sources */,
 				3BCB417B2E718903009CD673 /* AppDelegate.swift in Sources */,
 				3BCB41A12E719A77009CD673 /* UIView+Extension.swift in Sources */,
@@ -407,15 +447,19 @@
 				3BCB417D2E718903009CD673 /* Ticketly.xcdatamodeld in Sources */,
 				3B2E2BB92E74006C000AC948 /* BusSelectionViewController.swift in Sources */,
 				3B9ACCCD2E75ED7B00AD472D /* MainSharedViewModel.swift in Sources */,
+				3BF4E2672E768E5200777B1C /* GenderType.swift in Sources */,
 				3BCB41AB2E71A372009CD673 /* OnboardingViewController.swift in Sources */,
 				3BCB419B2E719770009CD673 /* LaunchViewController.swift in Sources */,
+				3B9ACCD42E761A4600AD472D /* SeatSelectionViewController.swift in Sources */,
 				3BD3B67A2E72E1C000FD15E6 /* TextFieldIconPositionType.swift in Sources */,
+				3BF4E2652E768D7300777B1C /* SeatModel.swift in Sources */,
 				3B2E2BD52E745A5C000AC948 /* BusType.swift in Sources */,
 				3BCB41B12E720EAA009CD673 /* AppNavigationCoordinator.swift in Sources */,
 				3BD3B6762E72B11D00FD15E6 /* DateFormatter+Extension.swift in Sources */,
 				3BCB41A62E71A1F4009CD673 /* OnboardingView.swift in Sources */,
 				3B2E2BB22E73EE5E000AC948 /* TripCardComponentView.swift in Sources */,
 				3B2E2BD32E7459EA000AC948 /* BusModel.swift in Sources */,
+				3BF4E26B2E76980500777B1C /* SeatSelectionCollectionViewCell.swift in Sources */,
 				3BCB417E2E718903009CD673 /* HomeViewController.swift in Sources */,
 				3B2E2BD12E7459AC000AC948 /* TripModel.swift in Sources */,
 				3B2E2BD92E74C90D000AC948 /* BusTableViewCell.swift in Sources */,

@@ -31,6 +31,7 @@ class BusSelectionViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        setUpController()
         setUpView()
         setUpConstraints()
         setUpDelegates()
@@ -43,13 +44,26 @@ class BusSelectionViewController: UIViewController {
 
 extension BusSelectionViewController: BusSelectionViewDelegate {
     
-    func didSelectBus(bus: BusModel) {
+    func didSelectBus(bus: BusModel?) {
         viewModel.tripInformation.bus = bus
+        
+        let vc = SeatSelectionViewController(
+            coordinator: coordinator,
+            viewModel: viewModel
+        )
+        coordinator?.push(vc)
     }
     
 }
 
 private extension BusSelectionViewController {
+    
+    func setUpController() {
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
+        
+    }
     
     func setUpView() {
                 

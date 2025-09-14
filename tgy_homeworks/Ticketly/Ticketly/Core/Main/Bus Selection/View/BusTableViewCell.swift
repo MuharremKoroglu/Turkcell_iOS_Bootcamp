@@ -260,9 +260,7 @@ extension BusTableViewCell {
         arrivalTimeLabel.text = bus.arrivalTime
         busTypeLabel.text = bus.type.title
         reviewRateLabel.text = String(format: "%.1f", bus.reviewRate)
-        
-        let seatsLeft = Int.random(in: 10...35)
-        seatsLeftLabel.text = "\(seatsLeft) Seats Left"
+        seatsLeftLabel.text = "\(bus.howManySeatsLeft) Seats Left"
         
     }
     

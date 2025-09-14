@@ -152,13 +152,13 @@ private extension OnboardingView {
         
         continueButton.addTarget(
             self,
-            action: #selector(didTapPrimaryButton),
+            action: #selector(didPrimaryButtonTapped),
             for: .touchUpInside
         )
         
     }
     
-    @objc func didTapPrimaryButton() {
+    @objc func didPrimaryButtonTapped() {
         delegate?.didTapContinueButton(self)
     }
     

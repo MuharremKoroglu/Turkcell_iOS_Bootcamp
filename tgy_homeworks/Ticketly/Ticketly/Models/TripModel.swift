@@ -15,5 +15,6 @@ struct TripModel {
     var departureDate: Date?
     var returnDate: Date?
     var bus: BusModel?
-    
+    var selectedSeats: Set<SeatModel>?
+    var totalPrice: Int?
 }

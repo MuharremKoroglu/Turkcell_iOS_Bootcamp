@@ -16,6 +16,11 @@ struct BusModel {
     var departureTime: String
     var arrivalTime: String
     var travelTime: String
+    var seats: [SeatModel]
     var price: Int
+    
+    var howManySeatsLeft: Int {
+        seats.filter({ !$0.isHall && !$0.isTaken }).count
+    }
     
 }

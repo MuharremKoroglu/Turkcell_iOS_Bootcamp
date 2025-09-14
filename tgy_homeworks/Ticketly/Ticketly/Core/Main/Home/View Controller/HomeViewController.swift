@@ -31,9 +31,7 @@ class HomeViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        navigationItem.backButtonTitle = ""
-        navigationController?.navigationBar.tintColor = .white
-        
+        setUpController()
         setUpView()
         setUpConstraints()
         setUpDelegates()
@@ -71,6 +69,13 @@ extension HomeViewController: HomeViewDelegate {
 }
 
 private extension HomeViewController {
+    
+    func setUpController() {
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
+        
+    }
     
     func setUpView() {
         

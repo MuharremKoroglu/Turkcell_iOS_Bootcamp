@@ -8,7 +8,7 @@
 import UIKit
 
 protocol BusSelectionViewDelegate: AnyObject {
-    func didSelectBus(bus: BusModel)
+    func didSelectBus(bus: BusModel?)
 }
 
 class BusSelectionView: UIView {
@@ -148,6 +148,7 @@ class BusSelectionView: UIView {
     }()
         
     private var buses: [BusModel] = Constants.buses
+    private var selectedBus: BusModel?
     
     override init(frame: CGRect) {
         super.init(frame: frame)
@@ -155,6 +156,8 @@ class BusSelectionView: UIView {
         setUpView()
         setUpConstraints()
         setUpDelegates()
+        addActions()
+        
     }
     
     required init?(coder: NSCoder) {
@@ -182,6 +185,8 @@ extension BusSelectionView {
             returnDateLabel.text = " - \(viewModel.formattedReturnDateForBusSelection)"
             
         }
+        
+        busesTableView.reloadData()
     
     }
     
@@ -210,8 +215,8 @@ extension BusSelectionView: UITableViewDelegate, UITableViewDataSource {
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         
         let bus = buses[indexPath.row]
+        selectedBus = bus
         continueButton.isEnabled = true
-        delegate?.didSelectBus(bus: bus)
         
     }
     
@@ -256,7 +261,7 @@ private extension BusSelectionView {
             coloredHeaderView.trailingAnchor.constraint(equalTo: trailingAnchor),
             coloredHeaderView.bottomAnchor.constraint(equalTo: tripInfoHeaderStackView.bottomAnchor, constant: 24),
             
-            headerStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            headerStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 4),
             headerStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
             headerStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
                         
@@ -282,6 +287,22 @@ private extension BusSelectionView {
         
         busesTableView.delegate = self
         busesTableView.dataSource = self
+        
+    }
+    
+    func addActions() {
+        
+        continueButton.addTarget(
+            self,
+            action: #selector(didContinueButtonTapped),
+            for: .touchUpInside
+        )
+        
+    }
+    
+    @objc func didContinueButtonTapped() {
+        
+        delegate?.didSelectBus(bus: selectedBus)
         
     }
     
