@@ -173,6 +173,7 @@ class PassengerDetailsTableViewCell: UITableViewCell {
         textField.layer.cornerRadius = 12
         textField.borderStyle = .roundedRect
         textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
+        textField.tintColor = .clear
         return textField
     }()
     
@@ -193,6 +194,7 @@ class PassengerDetailsTableViewCell: UITableViewCell {
         textField.layer.cornerRadius = 12
         textField.borderStyle = .roundedRect
         textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
+        textField.tintColor = .clear
         return textField
     }()
     
@@ -307,6 +309,7 @@ class PassengerDetailsTableViewCell: UITableViewCell {
     
     private var activeTextField: UITextField?
     private let genders = GenderType.allCases
+    private var seatInformation: SeatModel?
     
     override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
         super.init(style: style, reuseIdentifier: reuseIdentifier)
@@ -330,6 +333,7 @@ extension PassengerDetailsTableViewCell {
     func configure(with seat: SeatModel) {
         
         cardTitleLabel.text = "Seat \(seat.number)"
+        self.seatInformation = seat
         
     }
     
@@ -645,7 +649,8 @@ private extension PassengerDetailsTableViewCell {
             let genderText = genderTextField.text, !genderText.isEmpty,
             let idNumber = idNumberTextField.text, !idNumber.isEmpty,
             let phone = phoneTextField.text, !phone.isEmpty,
-            let email = emailTextField.text, !email.isEmpty
+            let email = emailTextField.text, !email.isEmpty,
+            let seat = seatInformation
         else { return nil }
         
         return PassengerModel(
@@ -655,7 +660,8 @@ private extension PassengerDetailsTableViewCell {
             idNumber: idNumber,
             gender: GenderType.allCases[genderPicker.selectedRow(inComponent: 0)],
             phoneNumber: phone,
-            email: email
+            email: email,
+            seatNumber: seat.number
         )
     }
     

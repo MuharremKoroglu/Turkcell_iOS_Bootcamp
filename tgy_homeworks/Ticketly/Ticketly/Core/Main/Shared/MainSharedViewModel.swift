@@ -24,4 +24,8 @@ class MainSharedViewModel {
         return seatCount == 1 ? "1 Seat Reserved" : "\(seatCount ?? 0) Seats Reserved"
     }
     
+    var saveTicketButtonTitle: String {
+        tripInformation.passengers?.count == 1 ? "Save Your Ticket" : "Save Your Tickets"
+    }
+    
 }

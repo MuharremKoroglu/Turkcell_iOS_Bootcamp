@@ -31,6 +31,7 @@ class PassengerDetailsViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
 
+        setUpController()
         setUpView()
         setUpConstraints()
         setUpDelegates()
@@ -43,18 +44,33 @@ class PassengerDetailsViewController: UIViewController {
 
 extension PassengerDetailsViewController: PassengerDetailsViewDelegate {
     
-    
     func didFilledPassengerDetails(passengers: [PassengerModel]?) {
         
         viewModel.tripInformation.passengers = passengers
         
-        //TODO: Tasarımdan sonra coordinator.push ile diğer ekrana geçilecek.
+    }
+    
+    func didContinueButtonTapped() {
+        
+        let vc = TicketViewController(
+            coordinator: coordinator,
+            viewModel: viewModel
+        )
+        
+        coordinator?.push(vc)
         
     }
     
 }
 
 private extension PassengerDetailsViewController {
+    
+    func setUpController() {
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
+        
+    }
     
     func setUpView() {
                 

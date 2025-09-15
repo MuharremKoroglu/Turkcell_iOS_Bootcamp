@@ -26,6 +26,10 @@ final class AppNavigationCoordinator {
         navigationController?.pushViewController(viewController, animated: true)
     }
     
+    func popToRoot() {
+        navigationController?.popToRootViewController(animated: true)
+    }
+    
 }
 
 extension AppNavigationCoordinator: OnboardingViewControllerDelegate {
@@ -49,7 +53,7 @@ private extension AppNavigationCoordinator {
         window.overrideUserInterfaceStyle = .light
         window.makeKeyAndVisible()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
             self?.decideInitialFlow()
         }
         

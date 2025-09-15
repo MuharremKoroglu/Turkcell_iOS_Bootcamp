@@ -68,6 +68,7 @@ class TripCardComponentView: UIView {
         textField.placeholder = "Select destination city"
         textField.borderStyle = .roundedRect
         textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
+        textField.tintColor = .clear
         textField.setIcon(
             icon: UIImage(systemName: "mappin"),
             iconPosition: .left
@@ -129,6 +130,7 @@ class TripCardComponentView: UIView {
         textField.placeholder = "Select date"
         textField.borderStyle = .roundedRect
         textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
+        textField.tintColor = .clear
         textField.setIcon(
             icon: UIImage(systemName: "calendar"),
             iconPosition: .left
@@ -167,6 +169,7 @@ class TripCardComponentView: UIView {
         textField.placeholder = "Select date"
         textField.borderStyle = .roundedRect
         textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
+        textField.tintColor = .clear
         textField.setIcon(
             icon: UIImage(systemName: "calendar"),
             iconPosition: .left

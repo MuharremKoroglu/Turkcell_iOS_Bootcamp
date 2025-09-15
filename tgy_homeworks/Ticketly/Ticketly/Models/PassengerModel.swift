@@ -16,5 +16,6 @@ struct PassengerModel {
     let gender: GenderType
     let phoneNumber: String
     let email: String
+    let seatNumber: Int
     
 }

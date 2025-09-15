@@ -11,6 +11,7 @@ protocol PassengerDetailsViewDelegate: AnyObject {
     func didFilledPassengerDetails(
         passengers: [PassengerModel]?
     )
+    func didContinueButtonTapped()
 }
 
 class PassengerDetailsView: UIView {
@@ -118,6 +119,7 @@ class PassengerDetailsView: UIView {
         setUpView()
         setUpConstraints()
         setUpDelegates()
+        addActions()
         
     }
     
@@ -249,6 +251,20 @@ private extension PassengerDetailsView {
         passengersInfoTableView.delegate = self
         passengersInfoTableView.dataSource = self
         
+    }
+    
+    func addActions() {
+        
+        continueButton.addTarget(
+            self,
+            action: #selector(didContinueButtonTapped),
+            for: .touchUpInside
+        )
+        
+    }
+    
+    @objc func didContinueButtonTapped() {
+        delegate?.didContinueButtonTapped()
     }
     
 }
