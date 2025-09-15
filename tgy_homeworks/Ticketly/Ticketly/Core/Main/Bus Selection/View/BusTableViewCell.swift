@@ -268,7 +268,7 @@ extension BusTableViewCell {
 
 private extension BusTableViewCell {
     
-    private func setUpCell() {
+    func setUpCell() {
         
         backgroundColor = .clear
         selectionStyle = .none
@@ -309,7 +309,7 @@ private extension BusTableViewCell {
                 
     }
     
-    private func setUpConstraints() {
+    func setUpConstraints() {
         
         NSLayoutConstraint.activate([
             

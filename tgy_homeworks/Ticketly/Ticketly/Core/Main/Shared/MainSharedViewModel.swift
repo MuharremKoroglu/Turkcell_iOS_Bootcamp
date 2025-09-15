@@ -12,11 +12,16 @@ class MainSharedViewModel {
     var tripInformation: TripModel = TripModel()
     
     var formattedDepartureDateForBusSelection: String {
-        DateFormatter.departAndReturnDateLongFormat.string(from: tripInformation.departureDate ?? Date())
+        DateFormatter.longFormatDate.string(from: tripInformation.departureDate ?? Date())
     }
     
     var formattedReturnDateForBusSelection: String {
-        DateFormatter.departAndReturnDateLongFormat.string(from: tripInformation.returnDate ?? Date())
+        DateFormatter.longFormatDate.string(from: tripInformation.returnDate ?? Date())
+    }
+    
+    var reservedSeatsText: String {
+        let seatCount = tripInformation.selectedSeats?.count
+        return seatCount == 1 ? "1 Seat Reserved" : "\(seatCount ?? 0) Seats Reserved"
     }
     
 }

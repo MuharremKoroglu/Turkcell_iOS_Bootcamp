@@ -12,9 +12,9 @@ struct SeatModel: Hashable {
     let number: Int
     var isTaken: Bool
     let isHall: Bool
-    var gender: GenderType
+    var gender: GenderType?
     
-    init(number: Int, isTaken: Bool, gender: GenderType) {
+    init(number: Int, isTaken: Bool, gender: GenderType? = nil) {
         self.number = number
         self.isTaken = isTaken
         self.isHall = (number == 0)

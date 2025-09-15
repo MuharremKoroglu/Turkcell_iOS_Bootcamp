@@ -104,7 +104,7 @@ private extension SeatSelectionCollectionViewCell {
             case .female:
                 contentView.backgroundColor = .systemPink.withAlphaComponent(0.8)
                 contentView.layer.borderColor = UIColor.systemPink.cgColor
-            case .unknown:
+            default:
                 contentView.backgroundColor = .systemGray5
                 contentView.layer.borderColor = UIColor.systemGray3.cgColor
             }

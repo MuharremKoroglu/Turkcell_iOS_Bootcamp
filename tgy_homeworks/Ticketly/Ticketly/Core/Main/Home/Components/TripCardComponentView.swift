@@ -45,6 +45,7 @@ class TripCardComponentView: UIView {
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.placeholder = "Select departure city"
         textField.borderStyle = .roundedRect
+        textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
         textField.tintColor = .clear
         textField.setIcon(
             icon: UIImage(systemName: "mappin"),
@@ -66,6 +67,7 @@ class TripCardComponentView: UIView {
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.placeholder = "Select destination city"
         textField.borderStyle = .roundedRect
+        textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
         textField.setIcon(
             icon: UIImage(systemName: "mappin"),
             iconPosition: .left
@@ -126,6 +128,7 @@ class TripCardComponentView: UIView {
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.placeholder = "Select date"
         textField.borderStyle = .roundedRect
+        textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
         textField.setIcon(
             icon: UIImage(systemName: "calendar"),
             iconPosition: .left
@@ -163,6 +166,7 @@ class TripCardComponentView: UIView {
         textField.translatesAutoresizingMaskIntoConstraints = false
         textField.placeholder = "Select date"
         textField.borderStyle = .roundedRect
+        textField.backgroundColor = .systemGray6.withAlphaComponent(0.85)
         textField.setIcon(
             icon: UIImage(systemName: "calendar"),
             iconPosition: .left
@@ -276,12 +280,12 @@ extension TripCardComponentView: UITextFieldDelegate {
             
         } else if activeTextField == departTextField {
             
-            let selectedDate = DateFormatter.departAndReturnDateShortFormat.string(from: departDatePicker.date)
+            let selectedDate = DateFormatter.shortFormatDate.string(from: departDatePicker.date)
             activeTextField?.text = selectedDate
             
         } else {
             
-            let selectedDate = DateFormatter.departAndReturnDateShortFormat.string(from: returnDatePicker.date)
+            let selectedDate = DateFormatter.shortFormatDate.string(from: returnDatePicker.date)
             activeTextField?.text = selectedDate
             
         }
@@ -417,8 +421,7 @@ private extension TripCardComponentView {
         )
         
         let doneButton = UIBarButtonItem(
-            title: "Done",
-            style: .plain,
+            barButtonSystemItem: .done,
             target: self,
             action: #selector(dismissPicker)
         )
@@ -464,9 +467,9 @@ private extension TripCardComponentView {
         guard let textField = activeTextField else { return }
         
         if textField == departTextField {
-            textField.text = DateFormatter.departAndReturnDateShortFormat.string(from: departDatePicker.date)
+            textField.text = DateFormatter.shortFormatDate.string(from: departDatePicker.date)
         } else {
-            textField.text = DateFormatter.departAndReturnDateShortFormat.string(from: returnDatePicker.date)
+            textField.text = DateFormatter.shortFormatDate.string(from: returnDatePicker.date)
         }
         
         textFieldsDidChange()

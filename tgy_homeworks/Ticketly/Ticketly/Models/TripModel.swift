@@ -17,4 +17,6 @@ struct TripModel {
     var bus: BusModel?
     var selectedSeats: Set<SeatModel>?
     var totalPrice: Int?
+    var passengers: [PassengerModel]?
+    
 }

@@ -7,11 +7,10 @@
 
 import Foundation
 
-enum GenderType {
+enum GenderType: CaseIterable {
     
     case male
     case female
-    case unknown
     
     var title: String {
         switch self {
@@ -19,8 +18,6 @@ enum GenderType {
             "Male"
         case .female:
             "Female"
-        case .unknown:
-            "Unknown"
         }
     }
     

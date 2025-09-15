@@ -115,7 +115,7 @@ struct Constants {
             if let gender = takenSeatNumbers[number] {
                 return SeatModel(number: number, isTaken: true, gender: gender)
             }
-            return SeatModel(number: number, isTaken: false, gender: .unknown)
+            return SeatModel(number: number, isTaken: false)
         }
     }
 

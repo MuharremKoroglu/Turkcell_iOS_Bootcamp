@@ -86,7 +86,7 @@ class BusSelectionView: UIView {
     private let departureDateLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = .systemFont(ofSize: 12, weight: .bold)
+        label.font = .systemFont(ofSize: 15, weight: .bold)
         label.textColor = .white
         return label
     }()
@@ -94,7 +94,7 @@ class BusSelectionView: UIView {
     private let returnDateLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = .systemFont(ofSize: 12, weight: .bold)
+        label.font = .systemFont(ofSize: 15, weight: .bold)
         label.textColor = .white
         label.isHidden = true
         return label
@@ -123,7 +123,6 @@ class BusSelectionView: UIView {
         tableView.backgroundColor = .white.withAlphaComponent(0.97)
         tableView.separatorStyle = .none
         tableView.showsVerticalScrollIndicator = false
-        tableView.backgroundColor = .clear
         return tableView
     }()
     

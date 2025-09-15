@@ -31,8 +31,10 @@ class SeatSelectionViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        setUpController()
         setUpView()
         setUpConstraints()
+        setUpDelegates()
         
         seatSelectionView.configure(with: viewModel.tripInformation.bus)
 
@@ -47,17 +49,29 @@ extension SeatSelectionViewController: SeatSelectionViewDelegate {
         selectedSeats: Set<SeatModel>?,
         totalPrice: Int?
     ) {
-        
+
         viewModel.tripInformation.selectedSeats = selectedSeats
         viewModel.tripInformation.totalPrice = totalPrice
         
-        //TODO: NAVIGATION
+        let vc = PassengerDetailsViewController(
+            coordinator: coordinator,
+            viewModel: viewModel
+        )
+        
+        coordinator?.push(vc)
         
     }
     
 }
 
 private extension SeatSelectionViewController {
+    
+    func setUpController() {
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
+        
+    }
     
     func setUpView() {
                 
