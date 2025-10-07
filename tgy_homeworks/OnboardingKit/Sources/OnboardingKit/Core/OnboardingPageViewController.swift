@@ -7,7 +7,7 @@
 
 import UIKit
 
-class OnboardingPageViewController: UIViewController {
+final class OnboardingPageViewController: UIViewController {
     
     private let page: OnboardingPageModel
     private let theme: OnboardingThemeModel
@@ -91,7 +91,7 @@ private extension OnboardingPageViewController {
     
     func setUpController() {
         
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .clear
         
         view.addSubview(
             imageTitleAndDescriptionStackView

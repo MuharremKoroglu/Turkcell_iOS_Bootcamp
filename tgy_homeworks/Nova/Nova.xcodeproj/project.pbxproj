@@ -1,0 +1,527 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		3B296F482E951BB200F0DA44 /* AppNavigationCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B296F472E951BB200F0DA44 /* AppNavigationCoordinator.swift */; };
+		3B296F4A2E95305D00F0DA44 /* OnboardingType.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B296F492E95305D00F0DA44 /* OnboardingType.swift */; };
+		3B296F4D2E95488E00F0DA44 /* BackgroundSharedGradientLayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B296F4C2E95488E00F0DA44 /* BackgroundSharedGradientLayer.swift */; };
+		3BCE4E6A2E939D3D00C36B66 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E622E939D3D00C36B66 /* AppDelegate.swift */; };
+		3BCE4E6B2E939D3D00C36B66 /* Nova.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */; };
+		3BCE4E6C2E939D3D00C36B66 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */; };
+		3BCE4E6D2E939D3D00C36B66 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E672E939D3D00C36B66 /* HomeViewController.swift */; };
+		3BCE4E6E2E939D3E00C36B66 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BCE4E632E939D3D00C36B66 /* Assets.xcassets */; };
+		3BCE4E7A2E93DD8500C36B66 /* OnboardingKit in Frameworks */ = {isa = PBXBuildFile; productRef = 3BCE4E792E93DD8500C36B66 /* OnboardingKit */; };
+		3BCE4E7C2E93E28700C36B66 /* LaunchViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E7B2E93E28700C36B66 /* LaunchViewController.swift */; };
+		3BCE4E802E93E2CA00C36B66 /* LaunchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E7F2E93E2CA00C36B66 /* LaunchView.swift */; };
+		3BCE4E842E93E32500C36B66 /* UIView+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E832E93E32500C36B66 /* UIView+Extension.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		3B296F472E951BB200F0DA44 /* AppNavigationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppNavigationCoordinator.swift; sourceTree = "<group>"; };
+		3B296F492E95305D00F0DA44 /* OnboardingType.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingType.swift; sourceTree = "<group>"; };
+		3B296F4C2E95488E00F0DA44 /* BackgroundSharedGradientLayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSharedGradientLayer.swift; sourceTree = "<group>"; };
+		3BCE4E472E939CE800C36B66 /* Nova.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nova.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		3BCE4E622E939D3D00C36B66 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		3BCE4E632E939D3D00C36B66 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		3BCE4E642E939D3D00C36B66 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		3BCE4E672E939D3D00C36B66 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
+		3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Nova.xcdatamodel; sourceTree = "<group>"; };
+		3BCE4E7B2E93E28700C36B66 /* LaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchViewController.swift; sourceTree = "<group>"; };
+		3BCE4E7F2E93E2CA00C36B66 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
+		3BCE4E832E93E32500C36B66 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3BCE4E442E939CE800C36B66 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCE4E7A2E93DD8500C36B66 /* OnboardingKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		3B296F462E951B9C00F0DA44 /* Coordinator */ = {
+			isa = PBXGroup;
+			children = (
+				3B296F472E951BB200F0DA44 /* AppNavigationCoordinator.swift */,
+			);
+			path = Coordinator;
+			sourceTree = "<group>";
+		};
+		3B296F4B2E95306200F0DA44 /* Enums */ = {
+			isa = PBXGroup;
+			children = (
+				3B296F492E95305D00F0DA44 /* OnboardingType.swift */,
+			);
+			path = Enums;
+			sourceTree = "<group>";
+		};
+		3BCE4E3E2E939CE800C36B66 = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E682E939D3D00C36B66 /* Nova */,
+				3BCE4E482E939CE800C36B66 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3BCE4E482E939CE800C36B66 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E472E939CE800C36B66 /* Nova.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		3BCE4E682E939D3D00C36B66 /* Nova */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E642E939D3D00C36B66 /* Info.plist */,
+				3BCE4E722E939D8A00C36B66 /* Core */,
+				3BCE4E852E93F19000C36B66 /* Shared */,
+				3BCE4E702E939D4200C36B66 /* Utilities */,
+			);
+			path = Nova;
+			sourceTree = "<group>";
+		};
+		3BCE4E702E939D4200C36B66 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E812E93E30F00C36B66 /* Helpers */,
+				3BCE4E712E939D5000C36B66 /* Resources */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		3BCE4E712E939D5000C36B66 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E622E939D3D00C36B66 /* AppDelegate.swift */,
+				3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */,
+				3BCE4E632E939D3D00C36B66 /* Assets.xcassets */,
+				3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3BCE4E722E939D8A00C36B66 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E762E93DCE800C36B66 /* Launch */,
+				3BCE4E732E939D9C00C36B66 /* Main */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		3BCE4E732E939D9C00C36B66 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E742E939EA600C36B66 /* Home */,
+			);
+			path = Main;
+			sourceTree = "<group>";
+		};
+		3BCE4E742E939EA600C36B66 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E752E939EAC00C36B66 /* View Controller */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		3BCE4E752E939EAC00C36B66 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E672E939D3D00C36B66 /* HomeViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCE4E762E93DCE800C36B66 /* Launch */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E7D2E93E2AB00C36B66 /* View Controller */,
+				3BCE4E7E2E93E2B200C36B66 /* Views */,
+			);
+			path = Launch;
+			sourceTree = "<group>";
+		};
+		3BCE4E7D2E93E2AB00C36B66 /* View Controller */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E7B2E93E28700C36B66 /* LaunchViewController.swift */,
+			);
+			path = "View Controller";
+			sourceTree = "<group>";
+		};
+		3BCE4E7E2E93E2B200C36B66 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E7F2E93E2CA00C36B66 /* LaunchView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		3BCE4E812E93E30F00C36B66 /* Helpers */ = {
+			isa = PBXGroup;
+			children = (
+				3B296F4B2E95306200F0DA44 /* Enums */,
+				3B296F462E951B9C00F0DA44 /* Coordinator */,
+				3BCE4E822E93E31400C36B66 /* Extensions */,
+			);
+			path = Helpers;
+			sourceTree = "<group>";
+		};
+		3BCE4E822E93E31400C36B66 /* Extensions */ = {
+			isa = PBXGroup;
+			children = (
+				3BCE4E832E93E32500C36B66 /* UIView+Extension.swift */,
+			);
+			path = Extensions;
+			sourceTree = "<group>";
+		};
+		3BCE4E852E93F19000C36B66 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				3B296F4C2E95488E00F0DA44 /* BackgroundSharedGradientLayer.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		3BCE4E462E939CE800C36B66 /* Nova */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BCE4E5D2E939CEA00C36B66 /* Build configuration list for PBXNativeTarget "Nova" */;
+			buildPhases = (
+				3BCE4E432E939CE800C36B66 /* Sources */,
+				3BCE4E442E939CE800C36B66 /* Frameworks */,
+				3BCE4E452E939CE800C36B66 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Nova;
+			packageProductDependencies = (
+				3BCE4E792E93DD8500C36B66 /* OnboardingKit */,
+			);
+			productName = Nova;
+			productReference = 3BCE4E472E939CE800C36B66 /* Nova.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3BCE4E3F2E939CE800C36B66 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					3BCE4E462E939CE800C36B66 = {
+						CreatedOnToolsVersion = 26.0.1;
+					};
+				};
+			};
+			buildConfigurationList = 3BCE4E422E939CE800C36B66 /* Build configuration list for PBXProject "Nova" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 3BCE4E3E2E939CE800C36B66;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				3BCE4E782E93DD8500C36B66 /* XCLocalSwiftPackageReference "../OnboardingKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 3BCE4E482E939CE800C36B66 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				3BCE4E462E939CE800C36B66 /* Nova */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		3BCE4E452E939CE800C36B66 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCE4E6E2E939D3E00C36B66 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3BCE4E432E939CE800C36B66 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3BCE4E6A2E939D3D00C36B66 /* AppDelegate.swift in Sources */,
+				3BCE4E842E93E32500C36B66 /* UIView+Extension.swift in Sources */,
+				3B296F4A2E95305D00F0DA44 /* OnboardingType.swift in Sources */,
+				3BCE4E802E93E2CA00C36B66 /* LaunchView.swift in Sources */,
+				3BCE4E7C2E93E28700C36B66 /* LaunchViewController.swift in Sources */,
+				3B296F4D2E95488E00F0DA44 /* BackgroundSharedGradientLayer.swift in Sources */,
+				3BCE4E6B2E939D3D00C36B66 /* Nova.xcdatamodeld in Sources */,
+				3BCE4E6C2E939D3D00C36B66 /* SceneDelegate.swift in Sources */,
+				3BCE4E6D2E939D3D00C36B66 /* HomeViewController.swift in Sources */,
+				3B296F482E951BB200F0DA44 /* AppNavigationCoordinator.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		3BCE4E5E2E939CEA00C36B66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nova/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = muharremkoroglu.Nova;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		3BCE4E5F2E939CEA00C36B66 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Nova/Info.plist;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = muharremkoroglu.Nova;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		3BCE4E602E939CEA00C36B66 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		3BCE4E612E939CEA00C36B66 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = GC4L7S8Y7X;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		3BCE4E422E939CE800C36B66 /* Build configuration list for PBXProject "Nova" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BCE4E602E939CEA00C36B66 /* Debug */,
+				3BCE4E612E939CEA00C36B66 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		3BCE4E5D2E939CEA00C36B66 /* Build configuration list for PBXNativeTarget "Nova" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3BCE4E5E2E939CEA00C36B66 /* Debug */,
+				3BCE4E5F2E939CEA00C36B66 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		3BCE4E782E93DD8500C36B66 /* XCLocalSwiftPackageReference "../OnboardingKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../OnboardingKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		3BCE4E792E93DD8500C36B66 /* OnboardingKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = OnboardingKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+/* Begin XCVersionGroup section */
+		3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */ = {
+			isa = XCVersionGroup;
+			children = (
+				3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */,
+			);
+			currentVersion = 3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */;
+			path = Nova.xcdatamodeld;
+			sourceTree = "<group>";
+			versionGroupType = wrapper.xcdatamodel;
+		};
+/* End XCVersionGroup section */
+	};
+	rootObject = 3BCE4E3F2E939CE800C36B66 /* Project object */;
+}

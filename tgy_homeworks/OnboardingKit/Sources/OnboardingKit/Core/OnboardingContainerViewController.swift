@@ -7,14 +7,14 @@
 
 import UIKit
 
-protocol OnboardingContainerViewControllerDelegate: AnyObject {
+public protocol OnboardingContainerViewControllerDelegate: AnyObject {
     func onboardingDidFinish(_ controller: OnboardingContainerViewController)
     func onboardingDidSkip(_ controller: OnboardingContainerViewController)
 }
 
-class OnboardingContainerViewController: UIViewController {
+public final class OnboardingContainerViewController: UIViewController {
     
-    weak var delegate: OnboardingContainerViewControllerDelegate?
+    weak public var delegate: OnboardingContainerViewControllerDelegate?
     
     private let pages: [OnboardingPageModel]
     private let theme: OnboardingThemeModel
@@ -69,7 +69,7 @@ class OnboardingContainerViewController: UIViewController {
         return button
     }()
     
-    init(
+    public init(
         pages: [OnboardingPageModel],
         theme: OnboardingThemeModel
     ) {
@@ -82,7 +82,7 @@ class OnboardingContainerViewController: UIViewController {
         fatalError("init(coder:) has not been implemented")
     }
     
-    override func viewDidLoad() {
+    public override func viewDidLoad() {
         super.viewDidLoad()
         
         setUpController()
@@ -96,7 +96,7 @@ class OnboardingContainerViewController: UIViewController {
 
 extension OnboardingContainerViewController: UIPageViewControllerDelegate {
     
-    func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
+    public func pageViewController(_ pageViewController: UIPageViewController, didFinishAnimating finished: Bool, previousViewControllers: [UIViewController], transitionCompleted completed: Bool) {
         
         guard completed,
               let currentVC = pageViewController.viewControllers?.first,
@@ -113,7 +113,7 @@ extension OnboardingContainerViewController: UIPageViewControllerDelegate {
 
 extension OnboardingContainerViewController: UIPageViewControllerDataSource {
     
-    func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
+    public func pageViewController(_ pageViewController: UIPageViewController, viewControllerBefore viewController: UIViewController) -> UIViewController? {
         
         guard let index = pageViewControllers.firstIndex(of: viewController),
               index > 0 else {
@@ -124,7 +124,7 @@ extension OnboardingContainerViewController: UIPageViewControllerDataSource {
         
     }
     
-    func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
+    public func pageViewController(_ pageViewController: UIPageViewController, viewControllerAfter viewController: UIViewController) -> UIViewController? {
         
         guard let index = pageViewControllers.firstIndex(of: viewController),
               index < pageViewControllers.count - 1 else {
@@ -141,7 +141,22 @@ private extension OnboardingContainerViewController {
     
     func setUpController() {
         
-        view.backgroundColor = .systemBackground
+        switch theme.backgroundStyle {
+        case .color(let color):
+            view.backgroundColor = color
+        case .gradient(let colors, let start, let end):
+            let gradient = CAGradientLayer()
+            gradient.colors = colors.map { $0.cgColor }
+            gradient.startPoint = start
+            gradient.endPoint = end
+            gradient.frame = view.bounds
+            view.layer.insertSublayer(gradient, at: 0)
+        case .image(let image):
+            let imageView = UIImageView(image: image)
+            imageView.contentMode = .scaleAspectFill
+            imageView.frame = view.bounds
+            view.insertSubview(imageView, at: 0)
+        }
         
         addChild(pageViewController)
         view.addSubview(pageViewController.view)

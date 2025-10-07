@@ -7,34 +7,32 @@
 
 import UIKit
 
-struct OnboardingThemeModel {
+public struct OnboardingThemeModel {
     
-    let titleFont: UIFont
-    let descriptionFont: UIFont
-    let titleColor: UIColor
-    let descriptionColor: UIColor
-    let buttonBackgroundColor: UIColor
-    let buttonTextColor: UIColor
-    let pageIndicatorTintColor: UIColor
-    let currentPageIndicatorTintColor: UIColor
-    let continueButtonTitle: String
-    let continueButtonTitleFont: UIFont
-    let continueButtonTitleColor: UIColor
-    let continueButtonBackgroundColor: UIColor
-    let continueButtonCornerStyle: UIButton.Configuration.CornerStyle
-    let continueButtonHeight: CGFloat
-    let finalButtonTitle: String
-    let skipButtonTitle: String
-    let skipButtonTitleColor: UIColor
-    let skipAndContinueButtonAnimationInterval: TimeInterval
+    public let backgroundStyle: OnboardingBackgroundStyle
+    public let titleFont: UIFont
+    public let descriptionFont: UIFont
+    public let titleColor: UIColor
+    public let descriptionColor: UIColor
+    public let pageIndicatorTintColor: UIColor
+    public let currentPageIndicatorTintColor: UIColor
+    public let continueButtonTitle: String
+    public let continueButtonTitleFont: UIFont
+    public let continueButtonTitleColor: UIColor
+    public let continueButtonBackgroundColor: UIColor
+    public let continueButtonCornerStyle: UIButton.Configuration.CornerStyle
+    public let continueButtonHeight: CGFloat
+    public let finalButtonTitle: String
+    public let skipButtonTitle: String
+    public let skipButtonTitleColor: UIColor
+    public let skipAndContinueButtonAnimationInterval: TimeInterval
         
-    init(
+    public init(
+        backgroundStyle: OnboardingBackgroundStyle = .color(.systemBackground),
         titleFont: UIFont = .boldSystemFont(ofSize: 24),
         descriptionFont: UIFont = .systemFont(ofSize: 16),
         titleColor: UIColor = .label,
         descriptionColor: UIColor = .secondaryLabel,
-        buttonBackgroundColor: UIColor = .systemBlue,
-        buttonTextColor: UIColor = .white,
         pageIndicatorTintColor: UIColor = .lightGray,
         currentPageIndicatorTintColor: UIColor = .systemBlue,
         continueButtonTitle: String = "Continue",
@@ -42,18 +40,17 @@ struct OnboardingThemeModel {
         continueButtonTitleColor: UIColor = .white,
         continueButtonBackgroundColor: UIColor = .systemBlue,
         continueButtonCornerStyle: UIButton.Configuration.CornerStyle = .capsule,
-        continueButtonHeight: CGFloat = 50,
+        continueButtonHeight: CGFloat = 48,
         finalButtonTitle: String = "Get Started",
         skipButtonTitle: String = "Skip",
         skipButtonTitleColor: UIColor = .systemBlue,
         skipAndContinueButtonAnimationInterval: TimeInterval = 0.3
     ) {
+        self.backgroundStyle = backgroundStyle
         self.titleFont = titleFont
         self.descriptionFont = descriptionFont
         self.titleColor = titleColor
         self.descriptionColor = descriptionColor
-        self.buttonBackgroundColor = buttonBackgroundColor
-        self.buttonTextColor = buttonTextColor
         self.pageIndicatorTintColor = pageIndicatorTintColor
         self.currentPageIndicatorTintColor = currentPageIndicatorTintColor
         self.continueButtonTitle = continueButtonTitle
