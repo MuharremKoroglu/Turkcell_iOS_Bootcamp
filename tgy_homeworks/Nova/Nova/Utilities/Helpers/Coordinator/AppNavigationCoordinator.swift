@@ -7,6 +7,7 @@
 
 import UIKit
 import OnboardingKit
+import NetworkKit
 
 final class AppNavigationCoordinator {
     
@@ -62,7 +63,7 @@ private extension AppNavigationCoordinator {
         window.overrideUserInterfaceStyle = .light
         window.makeKeyAndVisible()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.7) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
             self?.decideInitialFlow()
         }
         
@@ -91,17 +92,12 @@ private extension AppNavigationCoordinator {
         })
         
         let theme: OnboardingThemeModel = OnboardingThemeModel(
-            backgroundStyle: .gradient(
-                colors: [UIColor.deepSpaceBlue,UIColor.cosmicBlue],
-                startPoint: CGPoint(x: 0, y: 0),
-                endPoint: CGPoint(x: 1, y: 1)
-            ),
+            backgroundStyle: .image(UIImage(resource: .background)),
             titleColor: .white,
             descriptionColor: .systemGray,
             currentPageIndicatorTintColor: .starGlow,
             continueButtonBackgroundColor: .deepSpaceBlue,
             skipButtonTitleColor: .white
-            
         )
         
         let onboardingVC = OnboardingContainerViewController(
@@ -116,15 +112,21 @@ private extension AppNavigationCoordinator {
     
     func showMainApp() {
         
-                
+        let networkService = NetworkService()
+        let viewModel = HomeViewModel(networkService: networkService)
+        
+        let layoutManager = CompositionalLayoutManager()
+        let layoutProvider = HomeLayoutProvider(layoutManager: layoutManager)
+        
         let homeNavigationController = UINavigationController(
             rootViewController: HomeViewController(
                 coordinator: self,
+                networkService: networkService,
+                viewModel: viewModel,
+                layoutProvider: layoutProvider
             )
         )
-        
-        homeNavigationController.setNavigationBarHidden(true, animated: false)
-        
+                
         navigationController = homeNavigationController
         
         setRootViewController(homeNavigationController)

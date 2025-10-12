@@ -14,7 +14,7 @@ final class LaunchViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
             
-        setUpView()
+        setUpController()
         setUpConstraints()
 
     }
@@ -23,7 +23,7 @@ final class LaunchViewController: UIViewController {
 
 private extension LaunchViewController {
     
-    func setUpView() {
+    func setUpController() {
         
         view.addSubview(launchView)
         

@@ -9,12 +9,12 @@ import UIKit
 
 final class LaunchView: UIView {
     
-    private let backgroundGradientLayer = BackgroundSharedGradientLayer()
+    private let background = BackgroundSharedImageView(frame: .zero)
     
     private let logoImageView: UIImageView = {
         let imageView = UIImageView()
         imageView.translatesAutoresizingMaskIntoConstraints = false
-        imageView.image = UIImage(systemName: "aqi.medium")
+        imageView.image = UIImage(resource: .whiteLogo)
         imageView.contentMode = .scaleAspectFit
         imageView.tintColor = .white
         return imageView
@@ -32,12 +32,6 @@ final class LaunchView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
-    override func layoutSubviews() {
-        super.layoutSubviews()
-        
-        backgroundGradientLayer.frame = bounds
-    }
-    
 }
 
 private extension LaunchView {
@@ -46,9 +40,10 @@ private extension LaunchView {
         
         translatesAutoresizingMaskIntoConstraints = false
         
-        layer.insertSublayer(backgroundGradientLayer, at: 0)
-        
-        addSubview(logoImageView)
+        addSubViews(
+            background,
+            logoImageView
+        )
         
     }
     
@@ -56,13 +51,15 @@ private extension LaunchView {
                 
         NSLayoutConstraint.activate([
             
+            background.topAnchor.constraint(equalTo: topAnchor),
+            background.leadingAnchor.constraint(equalTo: leadingAnchor),
+            background.trailingAnchor.constraint(equalTo: trailingAnchor),
+            background.bottomAnchor.constraint(equalTo: bottomAnchor),
+            
             logoImageView.centerYAnchor.constraint(equalTo: centerYAnchor),
             logoImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
-//            logoImageView.leadingAnchor.constraint(equalTo: backgroundImageView.leadingAnchor, constant: 16),
-//            logoImageView.trailingAnchor.constraint(equalTo: backgroundImageView.trailingAnchor, constant: -16),
-            
-            logoImageView.heightAnchor.constraint(equalToConstant: 56),
-            logoImageView.widthAnchor.constraint(equalToConstant: 56),
+            logoImageView.widthAnchor.constraint(equalTo: widthAnchor, multiplier: 0.45),
+            logoImageView.heightAnchor.constraint(equalTo: widthAnchor, multiplier: 0.25),
             
         ])
         

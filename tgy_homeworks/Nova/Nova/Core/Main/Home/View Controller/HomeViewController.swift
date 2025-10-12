@@ -6,17 +6,30 @@
 //
 
 import UIKit
+import NetworkKit
 
 final class HomeViewController: UIViewController {
     
     weak var coordinator: AppNavigationCoordinator?
     
-    private let gradient = BackgroundSharedGradientLayer()
-    
+    private let networkService: NetworkServiceProtocol
+    private let viewModel: HomeViewModelProtocol
+    private let homeView: HomeView
+        
     init(
         coordinator: AppNavigationCoordinator?,
+        networkService: NetworkServiceProtocol,
+        viewModel: HomeViewModelProtocol,
+        layoutProvider: HomeLayoutProviderProtocol
     ) {
         self.coordinator = coordinator
+        self.networkService = networkService
+        self.viewModel = viewModel
+        self.homeView = HomeView(
+            frame: .zero,
+            homeViewModel: viewModel,
+            layoutProvider: layoutProvider
+        )
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -26,15 +39,58 @@ final class HomeViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.layer.insertSublayer(gradient, at: 0)
+        
+        setUpController()
+        setUpConstraints()
+        setUpDelegates()
+                
+    }
+
+}
+
+extension HomeViewController: HomeViewDelegate {
+    
+    func didTappedAllUpcomingLaunchesButton(with upcomingLaunches: UpcomingLaunchesModel?) {
+        
+        coordinator?.push(
+            UpcomingLaunchesViewController(
+                coordinator: coordinator,
+                upcomingLaunches: upcomingLaunches,
+                networkService: networkService
+            )
+        )
         
     }
     
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        gradient.frame = view.bounds
+}
+
+private extension HomeViewController {
+    
+    func setUpController() {
+        
+        navigationItem.backButtonTitle = ""
+        navigationController?.navigationBar.tintColor = .white
+        
+        view.addSubview(homeView)
+        
     }
-
-
+    
+    func setUpConstraints() {
+        
+        NSLayoutConstraint.activate([
+            
+            homeView.topAnchor.constraint(equalTo: view.topAnchor),
+            homeView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            homeView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            homeView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            
+        ])
+        
+    }
+    
+    func setUpDelegates() {
+        homeView.delegate = self
+    }
+    
 }
 
