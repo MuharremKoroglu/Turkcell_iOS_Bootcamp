@@ -8,7 +8,7 @@
 import UIKit
 import NetworkKit
 
-class UpcomingLaunchesViewController: UIViewController {
+final class UpcomingLaunchesViewController: UIViewController {
     
     weak var coordinator: AppNavigationCoordinator?
     

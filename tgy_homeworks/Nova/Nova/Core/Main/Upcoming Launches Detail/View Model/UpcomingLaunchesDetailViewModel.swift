@@ -25,8 +25,15 @@ protocol UpcomingLaunchesDetailViewModelProtocol {
     func numberOfSections() -> Int
     func numberOfRowsInSection() -> Int
     func titleForHeaderInSection(for section: Int) -> String?
+    func heightForHeaderInSection(for section: Int) -> CGFloat
     
     func overViewSectionDataSource() -> UpcomingLaunchModel?
+    func providerSectionDataSource() -> LaunchServiceProviderModel?
+    func rocketSectionDataSource() -> LaunchRocketModel?
+    func missionSectionDataSource() -> LaunchMissionModel?
+    func padSectionDataSource() -> LaunchPadModel?
+    func programSectionDataSource() -> LaunchProgramModel?
+    func missionPatchSectionDataSource() -> MissionModel?
     
 }
 
@@ -85,8 +92,41 @@ final class UpcomingLaunchesDetailViewModel: UpcomingLaunchesDetailViewModelProt
         UpcomingLaunchDetailSectionType.allCases[section].sectionTitle
     }
     
+    func heightForHeaderInSection(for section: Int) -> CGFloat {
+        
+        if titleForHeaderInSection(for: section) == nil {
+            return 0
+        }
+        
+        return 44
+    }
+    
     func overViewSectionDataSource() -> UpcomingLaunchModel? {
         upcomingLaunchDetail
+    }
+    
+    func providerSectionDataSource() -> LaunchServiceProviderModel? {
+        upcomingLaunchDetail?.provider
+    }
+    
+    func rocketSectionDataSource() -> LaunchRocketModel? {
+        upcomingLaunchDetail?.rocket
+    }
+    
+    func missionSectionDataSource() -> LaunchMissionModel? {
+        upcomingLaunchDetail?.mission
+    }
+    
+    func padSectionDataSource() -> LaunchPadModel? {
+        upcomingLaunchDetail?.pad
+    }
+    
+    func programSectionDataSource() -> LaunchProgramModel? {
+        upcomingLaunchDetail?.program?.first
+    }
+    
+    func missionPatchSectionDataSource() -> MissionModel? {
+        upcomingLaunchDetail?.missionPatch?.first
     }
     
 }

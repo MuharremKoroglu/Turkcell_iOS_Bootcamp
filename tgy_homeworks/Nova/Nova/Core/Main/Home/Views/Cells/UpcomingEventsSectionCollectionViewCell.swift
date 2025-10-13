@@ -8,7 +8,7 @@
 import UIKit
 import ImageDownloaderKit
 
-class UpcomingEventsSectionCollectionViewCell: UICollectionViewCell {
+final class UpcomingEventsSectionCollectionViewCell: UICollectionViewCell {
     
     static var identifier: String = "UpcomingEventsSectionCollectionViewCell"
     

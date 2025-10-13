@@ -224,23 +224,6 @@ private extension UpcomingLaunchSectionCollectionViewCell {
         )
     }
     
-    func backgroundColor(for status: String) -> UIColor {
-        let abbrev = LaunchStatusAbbrevType(rawValue: status.lowercased())
-        
-        switch abbrev {
-        case .go, .inFlight:
-            return .systemGreen
-        case .tbd, .tbc:
-            return .systemOrange
-        case .failure, .partialFailure:
-            return .systemRed
-        case .hold:
-            return .systemYellow
-        default:
-            return .systemGray
-        }
-    }
-    
     @objc func updateCountdownLabel() {
         
         guard let launchDate = launchDate else {

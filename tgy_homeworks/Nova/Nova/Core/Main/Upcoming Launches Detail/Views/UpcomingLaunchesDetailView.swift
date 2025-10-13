@@ -11,24 +11,22 @@ final class UpcomingLaunchesDetailView: UIView {
     
     private let background = BackgroundSharedImageView(frame: .zero)
     
+    private let emptyView = EmptySharedView(frame: .zero)
+
     private let upcomingLaunchDetailTableView: UITableView = {
         let tableView = UITableView(frame: .zero, style: .insetGrouped)
         tableView.translatesAutoresizingMaskIntoConstraints = false
         tableView.rowHeight = UITableView.automaticDimension
+        tableView.showsVerticalScrollIndicator = false
         tableView.estimatedRowHeight = 300
         tableView.backgroundColor = .clear
         tableView.separatorStyle = .none
         tableView.isHidden = true
+        tableView.alpha = 0
         return tableView
     }()
     
-    private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
-        indicator.translatesAutoresizingMaskIntoConstraints = false
-        indicator.color = .starGlow
-        indicator.hidesWhenStopped = true
-        return indicator
-    }()
+    private let activityIndicator = LoadingSharedView(frame: .zero)
     
     private var upcomingLaunchesDetailViewModel: UpcomingLaunchesDetailViewModelProtocol
     
@@ -75,7 +73,39 @@ extension UpcomingLaunchesDetailView: UpcomingLaunchesDetailViewModelDelegate {
     }
     
     func anErrorOccurred() {
-        //TODO: HATA OLDUĞUNDA PLACEHOLDER YERLEŞTİRİLMELİ!!
+        
+        emptyView.isHidden = false
+        
+        UIView.animate(withDuration: 0.4) {
+            self.emptyView.alpha = 1
+        }
+        
+    }
+    
+}
+
+extension UpcomingLaunchesDetailView: UITableViewDelegate {
+    
+    func tableView(_ tableView: UITableView, heightForHeaderInSection section: Int) -> CGFloat {
+        upcomingLaunchesDetailViewModel.heightForHeaderInSection(for: section)
+    }
+    
+    func tableView(_ tableView: UITableView, viewForHeaderInSection section: Int) -> UIView? {
+        
+        guard let title = upcomingLaunchesDetailViewModel.titleForHeaderInSection(for: section) else {
+            return nil
+        }
+        
+        guard let header = tableView.dequeueReusableHeaderFooterView(
+            withIdentifier: UpcomingLaunchTableViewHeaderView.identifier
+        ) as? UpcomingLaunchTableViewHeaderView else {
+            return nil
+        }
+        
+        header.configure(with: title)
+        
+        return header
+        
     }
     
 }
@@ -84,10 +114,6 @@ extension UpcomingLaunchesDetailView: UITableViewDataSource {
     
     func numberOfSections(in tableView: UITableView) -> Int {
         upcomingLaunchesDetailViewModel.numberOfSections()
-    }
-    
-    func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        upcomingLaunchesDetailViewModel.titleForHeaderInSection(for: section)
     }
     
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
@@ -107,8 +133,42 @@ extension UpcomingLaunchesDetailView: UITableViewDataSource {
                 with: upcomingLaunchesDetailViewModel.overViewSectionDataSource(),
                 for: indexPath
             )
-        default:
-            return UITableViewCell()
+        case .provider:
+            return self.configureCell(
+                ProviderSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.providerSectionDataSource(),
+                for: indexPath
+            )
+        case .rocket:
+            return self.configureCell(
+                RocketSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.rocketSectionDataSource(),
+                for: indexPath
+            )
+        case .mission:
+            return self.configureCell(
+                MissionSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.missionSectionDataSource(),
+                for: indexPath
+            )
+        case .pad:
+            return self.configureCell(
+                PadSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.padSectionDataSource(),
+                for: indexPath
+            )
+        case .program:
+            return self.configureCell(
+                ProgramSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.programSectionDataSource(),
+                for: indexPath
+            )
+        case .missionPatch:
+            return self.configureCell(
+                MissionPatchSectionTableViewCell.self,
+                with: upcomingLaunchesDetailViewModel.missionPatchSectionDataSource(),
+                for: indexPath
+            )
         }
     }
 
@@ -123,6 +183,7 @@ private extension UpcomingLaunchesDetailView {
         
         addSubViews(
             background,
+            emptyView,
             upcomingLaunchDetailTableView,
             activityIndicator
         )
@@ -138,21 +199,26 @@ private extension UpcomingLaunchesDetailView {
             background.trailingAnchor.constraint(equalTo: trailingAnchor),
             background.bottomAnchor.constraint(equalTo: bottomAnchor),
             
-            upcomingLaunchDetailTableView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 16),
-            upcomingLaunchDetailTableView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            upcomingLaunchDetailTableView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            upcomingLaunchDetailTableView.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -16),
+            emptyView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            emptyView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            emptyView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            emptyView.bottomAnchor.constraint(equalTo: bottomAnchor),
+            
+            upcomingLaunchDetailTableView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor),
+            upcomingLaunchDetailTableView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            upcomingLaunchDetailTableView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            upcomingLaunchDetailTableView.bottomAnchor.constraint(equalTo: bottomAnchor),
             
             activityIndicator.centerXAnchor.constraint(equalTo: centerXAnchor),
             activityIndicator.centerYAnchor.constraint(equalTo: centerYAnchor)
 
-            
         ])
         
     }
     
     func setUpDelegates() {
         
+        upcomingLaunchDetailTableView.delegate = self
         upcomingLaunchDetailTableView.dataSource = self
         upcomingLaunchesDetailViewModel.delegate = self
         
@@ -161,8 +227,43 @@ private extension UpcomingLaunchesDetailView {
     func setUpCellRegistration() {
         
         upcomingLaunchDetailTableView.register(
+            UpcomingLaunchTableViewHeaderView.self,
+            forHeaderFooterViewReuseIdentifier: UpcomingLaunchTableViewHeaderView.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
             OverviewSectionTableViewCell.self,
             forCellReuseIdentifier: OverviewSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            ProviderSectionTableViewCell.self,
+            forCellReuseIdentifier: ProviderSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            RocketSectionTableViewCell.self,
+            forCellReuseIdentifier: RocketSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            MissionSectionTableViewCell.self,
+            forCellReuseIdentifier: MissionSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            PadSectionTableViewCell.self,
+            forCellReuseIdentifier: PadSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            ProgramSectionTableViewCell.self,
+            forCellReuseIdentifier: ProgramSectionTableViewCell.identifier
+        )
+        
+        upcomingLaunchDetailTableView.register(
+            MissionPatchSectionTableViewCell.self,
+            forCellReuseIdentifier: MissionPatchSectionTableViewCell.identifier
         )
         
     }

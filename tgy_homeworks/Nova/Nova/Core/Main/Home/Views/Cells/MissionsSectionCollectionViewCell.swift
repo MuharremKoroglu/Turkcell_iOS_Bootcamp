@@ -8,7 +8,7 @@
 import UIKit
 import ImageDownloaderKit
 
-class MissionsSectionCollectionViewCell: UICollectionViewCell {
+final class MissionsSectionCollectionViewCell: UICollectionViewCell {
     
     static var identifier: String = "MissionsSectionCollectionViewCell"
     

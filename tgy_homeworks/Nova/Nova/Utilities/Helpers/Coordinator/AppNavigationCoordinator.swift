@@ -63,7 +63,7 @@ private extension AppNavigationCoordinator {
         window.overrideUserInterfaceStyle = .light
         window.makeKeyAndVisible()
         
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             self?.decideInitialFlow()
         }
         

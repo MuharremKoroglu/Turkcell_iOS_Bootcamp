@@ -9,13 +9,16 @@ import UIKit
 
 protocol HomeViewDelegate: AnyObject {
     func didTappedAllUpcomingLaunchesButton(with upcomingLaunches: UpcomingLaunchesModel?)
+    func didSelectUpcomingLaunch(with launchID: String)
 }
 
 final class HomeView: UIView {
     
     weak var delegate: HomeViewDelegate?
-    
+        
     private let background = BackgroundSharedImageView(frame: .zero)
+    
+    private let emptyView = EmptySharedView(frame: .zero)
     
     private let appLogoImageView: UIImageView = {
         let imageView = UIImageView()
@@ -27,6 +30,7 @@ final class HomeView: UIView {
     private lazy var homeCollectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: createCompositionalLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
+        collectionView.delegate = self
         collectionView.showsVerticalScrollIndicator = false
         collectionView.backgroundColor = .clear
         collectionView.isHidden = true
@@ -34,13 +38,7 @@ final class HomeView: UIView {
         return collectionView
     }()
     
-    private let activityIndicator: UIActivityIndicatorView = {
-        let indicator = UIActivityIndicatorView(style: .large)
-        indicator.translatesAutoresizingMaskIntoConstraints = false
-        indicator.color = .starGlow
-        indicator.hidesWhenStopped = true
-        return indicator
-    }()
+    private let activityIndicator = LoadingSharedView(frame: .zero)
     
     private var dataSource: UICollectionViewDiffableDataSource<HomeSectionType, HomeItemType>?
     private weak var newsFooterView: SectionFooterReusableView?
@@ -95,7 +93,13 @@ extension HomeView: HomeViewModelDelegate {
     }
     
     func anErrorOccurred() {
-        //TODO: HATA OLDUĞUNDA PLACEHOLDER YERLEŞTİRİLMELİ!!
+        
+        emptyView.isHidden = false
+        
+        UIView.animate(withDuration: 0.4) {
+            self.emptyView.alpha = 1
+        }
+        
     }
     
 }
@@ -108,6 +112,27 @@ extension HomeView: SectionHeaderReusableViewDelegate {
 
 }
 
+extension HomeView: UICollectionViewDelegate {
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        
+        guard let item = dataSource?.itemIdentifier(for: indexPath) else { return }
+        
+        switch item {
+        case .upcomingLaunches(let upcomingLaunchModel):
+            
+            guard let launchID = upcomingLaunchModel.id else { return }
+            
+            delegate?.didSelectUpcomingLaunch(with: launchID)
+            
+        default:
+            break
+        }
+        
+    }
+    
+}
+
 private extension HomeView {
     
     func setUpView() {
@@ -116,6 +141,7 @@ private extension HomeView {
                 
         addSubViews(
             background,
+            emptyView,
             appLogoImageView,
             homeCollectionView,
             activityIndicator
@@ -136,6 +162,11 @@ private extension HomeView {
             appLogoImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
             appLogoImageView.widthAnchor.constraint(equalTo: widthAnchor, multiplier: 0.3),
             appLogoImageView.heightAnchor.constraint(equalTo: widthAnchor, multiplier: 0.15),
+            
+            emptyView.topAnchor.constraint(equalTo: topAnchor),
+            emptyView.leadingAnchor.constraint(equalTo: leadingAnchor),
+            emptyView.trailingAnchor.constraint(equalTo: trailingAnchor),
+            emptyView.bottomAnchor.constraint(equalTo: bottomAnchor),
             
             homeCollectionView.topAnchor.constraint(equalTo: appLogoImageView.bottomAnchor, constant: 8),
             homeCollectionView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
@@ -206,7 +237,6 @@ private extension HomeView {
     
 }
 
-//MARK: Compositional Layout
 private extension HomeView {
     
     func createCompositionalLayout() -> UICollectionViewCompositionalLayout {
@@ -252,7 +282,6 @@ private extension HomeView {
     
 }
 
-//MARK: CollectionView Data Source
 private extension HomeView {
     
     func setUpDataSource() {

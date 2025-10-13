@@ -8,7 +8,7 @@
 import UIKit
 import ImageDownloaderKit
 
-class OverviewSectionTableViewCell: UITableViewCell {
+final class OverviewSectionTableViewCell: UITableViewCell {
 
     static var identifier: String = "OverviewSectionTableViewCell"
     
@@ -30,24 +30,24 @@ class OverviewSectionTableViewCell: UITableViewCell {
         return label
     }()
     
-    private let launchStatusLabel: UILabel = {
-        let label = UILabel()
-        label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = UIFont.systemFont(ofSize: 18, weight: .semibold)
-        return label
-    }()
-    
     private let launchStartDateLabel: UILabel = {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
-        label.font = UIFont.systemFont(ofSize: 15, weight: .regular)
-        label.textColor = .systemGray
+        label.font = UIFont.systemFont(ofSize: 16, weight: .semibold)
+        label.textColor = .systemGray6
         label.numberOfLines = 0
         return label
     }()
     
+    private let launchStatusLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        return label
+    }()
+    
     private lazy var mainStackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [launchImageView, launchNameLabel, launchStatusLabel, launchStartDateLabel])
+        let stackView = UIStackView(arrangedSubviews: [launchImageView, launchNameLabel, launchStartDateLabel, launchStatusLabel])
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .vertical
         stackView.spacing = 12
@@ -66,7 +66,6 @@ class OverviewSectionTableViewCell: UITableViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
-    
 
 }
 
@@ -77,7 +76,7 @@ extension OverviewSectionTableViewCell: TableViewSectionSharedProtocol {
         
         guard let upcomingLaunch = item as? UpcomingLaunchModel else { return }
         
-        launchNameLabel.text = upcomingLaunch.name ?? "Name not available"
+        launchNameLabel.text = upcomingLaunch.name
         launchStatusLabel.text = upcomingLaunch.status?.abbrev?.title
         launchStatusLabel.textColor = upcomingLaunch.status?.abbrev?.color
         
@@ -121,15 +120,18 @@ private extension OverviewSectionTableViewCell {
     }
     
     func setUpConstraints() {
+        
         NSLayoutConstraint.activate([
 
-            mainStackView.topAnchor.constraint(equalTo: contentView.layoutMarginsGuide.topAnchor),
-            mainStackView.leadingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.leadingAnchor),
-            mainStackView.trailingAnchor.constraint(equalTo: contentView.layoutMarginsGuide.trailingAnchor),
-            mainStackView.bottomAnchor.constraint(equalTo: contentView.layoutMarginsGuide.bottomAnchor),
+            mainStackView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            mainStackView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            mainStackView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            mainStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor),
 
+            launchImageView.widthAnchor.constraint(equalTo: contentView.widthAnchor),
             launchImageView.heightAnchor.constraint(equalTo: launchImageView.widthAnchor, multiplier: 9.0/16.0)
         ])
+        
     }
     
 }

@@ -164,7 +164,6 @@ nonisolated struct LaunchRocketConfigurationModel: Decodable, Hashable {
     let totalLaunchCount: Int?
     let successfulLaunchCount: Int?
     let failedLaunchCount: Int?
-    let pendingLaunchCount: Int?
     
     enum CodingKeys: String, CodingKey {
         case id, url, manufacturer, image, lenght, diameter
@@ -178,7 +177,6 @@ nonisolated struct LaunchRocketConfigurationModel: Decodable, Hashable {
         case totalLaunchCount = "total_launch_count"
         case successfulLaunchCount = "successful_launches"
         case failedLaunchCount = "failed_launches"
-        case pendingLaunchCount = "pending_launches"
     }
     
 }
@@ -188,16 +186,6 @@ nonisolated struct LaunchRocketManufacturerModel: Decodable, Hashable {
     let id: Int?
     let url: String?
     let name: String?
-    
-}
-
-nonisolated struct LaunchProgramModel: Decodable, Hashable {
-    
-    let id: Int?
-    let url: String?
-    let name: String?
-    let image: ImageModel?
-    let description: String?
     
 }
 
@@ -217,11 +205,13 @@ nonisolated struct LaunchPadModel: Decodable, Hashable {
     let name: String?
     let description: String?
     let country: LaunchPadCountryModel?
+    let mapImage: String?
     let totalLaunch: Int?
     let location: LaunchPadLocationModel?
     
     enum CodingKeys: String, CodingKey {
         case id, url, name, country, location, description
+        case mapImage = "map_image"
         case totalLaunch = "total_launch_count"
         
     }
@@ -245,5 +235,15 @@ nonisolated struct LaunchPadLocationModel: Decodable, Hashable {
     let id: Int?
     let url: String?
     let name: String?
+    
+}
+
+nonisolated struct LaunchProgramModel: Decodable, Hashable {
+    
+    let id: Int?
+    let url: String?
+    let name: String?
+    let image: ImageModel?
+    let description: String?
     
 }

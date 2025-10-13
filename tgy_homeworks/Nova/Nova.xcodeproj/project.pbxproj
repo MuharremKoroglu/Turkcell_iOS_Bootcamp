@@ -18,7 +18,16 @@
 		3B4EB97F2E9AA64200C39A87 /* UpcomingEventsSectionCollectionViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4EB97E2E9AA64200C39A87 /* UpcomingEventsSectionCollectionViewCell.swift */; };
 		3B4EB9812E9AA97F00C39A87 /* DateFormatter+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4EB9802E9AA97F00C39A87 /* DateFormatter+Extension.swift */; };
 		3B4EB9832E9B15E900C39A87 /* DateComponentsFormatter+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4EB9822E9B15E900C39A87 /* DateComponentsFormatter+Extension.swift */; };
-		3B4EB9862E9B184100C39A87 /* CardComponentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4EB9852E9B184100C39A87 /* CardComponentView.swift */; };
+		3B4EB9862E9B184100C39A87 /* CardSharedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B4EB9852E9B184100C39A87 /* CardSharedView.swift */; };
+		3B7D500F2E9CC6C300E23057 /* ProviderSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D500E2E9CC6C300E23057 /* ProviderSectionTableViewCell.swift */; };
+		3B7D50112E9CD3D200E23057 /* RocketSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D50102E9CD3D200E23057 /* RocketSectionTableViewCell.swift */; };
+		3B7D50132E9CDBEA00E23057 /* MissionSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D50122E9CDBEA00E23057 /* MissionSectionTableViewCell.swift */; };
+		3B7D50152E9CDEC400E23057 /* PadSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D50142E9CDEC400E23057 /* PadSectionTableViewCell.swift */; };
+		3B7D50172E9CE11000E23057 /* ProgramSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D50162E9CE11000E23057 /* ProgramSectionTableViewCell.swift */; };
+		3B7D50192E9CF5A500E23057 /* MissionPathSectionTableViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D50182E9CF5A500E23057 /* MissionPathSectionTableViewCell.swift */; };
+		3B7D501C2E9D2AEC00E23057 /* UpcomingLaunchTableViewHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D501B2E9D2AEC00E23057 /* UpcomingLaunchTableViewHeaderView.swift */; };
+		3B7D501E2E9D325D00E23057 /* EmptySharedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D501D2E9D325D00E23057 /* EmptySharedView.swift */; };
+		3B7D50202E9D3F0700E23057 /* LoadingSharedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B7D501F2E9D3F0700E23057 /* LoadingSharedView.swift */; };
 		3B9E16FF2E9BC18B0083536A /* UpcomingLaunchesViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9E16FE2E9BC18B0083536A /* UpcomingLaunchesViewController.swift */; };
 		3B9E17042E9BD6410083536A /* BackgroundSharedImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9E17032E9BD6410083536A /* BackgroundSharedImageView.swift */; };
 		3B9E17072E9BDCC80083536A /* UpcomingLaunchesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B9E17062E9BDCC80083536A /* UpcomingLaunchesViewModel.swift */; };
@@ -46,7 +55,6 @@
 		3BCCB1502E96BFBC00A1AABC /* ISO8601DateFormatter+Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCCB14F2E96BFBC00A1AABC /* ISO8601DateFormatter+Extension.swift */; };
 		3BCCB1532E97075B00A1AABC /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCCB1522E97075B00A1AABC /* HomeViewModel.swift */; };
 		3BCE4E6A2E939D3D00C36B66 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E622E939D3D00C36B66 /* AppDelegate.swift */; };
-		3BCE4E6B2E939D3D00C36B66 /* Nova.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */; };
 		3BCE4E6C2E939D3D00C36B66 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */; };
 		3BCE4E6D2E939D3D00C36B66 /* HomeViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3BCE4E672E939D3D00C36B66 /* HomeViewController.swift */; };
 		3BCE4E6E2E939D3E00C36B66 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3BCE4E632E939D3D00C36B66 /* Assets.xcassets */; };
@@ -71,7 +79,16 @@
 		3B4EB97E2E9AA64200C39A87 /* UpcomingEventsSectionCollectionViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingEventsSectionCollectionViewCell.swift; sourceTree = "<group>"; };
 		3B4EB9802E9AA97F00C39A87 /* DateFormatter+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateFormatter+Extension.swift"; sourceTree = "<group>"; };
 		3B4EB9822E9B15E900C39A87 /* DateComponentsFormatter+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "DateComponentsFormatter+Extension.swift"; sourceTree = "<group>"; };
-		3B4EB9852E9B184100C39A87 /* CardComponentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardComponentView.swift; sourceTree = "<group>"; };
+		3B4EB9852E9B184100C39A87 /* CardSharedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CardSharedView.swift; sourceTree = "<group>"; };
+		3B7D500E2E9CC6C300E23057 /* ProviderSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProviderSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D50102E9CD3D200E23057 /* RocketSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RocketSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D50122E9CDBEA00E23057 /* MissionSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D50142E9CDEC400E23057 /* PadSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PadSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D50162E9CE11000E23057 /* ProgramSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgramSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D50182E9CF5A500E23057 /* MissionPathSectionTableViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MissionPathSectionTableViewCell.swift; sourceTree = "<group>"; };
+		3B7D501B2E9D2AEC00E23057 /* UpcomingLaunchTableViewHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingLaunchTableViewHeaderView.swift; sourceTree = "<group>"; };
+		3B7D501D2E9D325D00E23057 /* EmptySharedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptySharedView.swift; sourceTree = "<group>"; };
+		3B7D501F2E9D3F0700E23057 /* LoadingSharedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingSharedView.swift; sourceTree = "<group>"; };
 		3B9E16FE2E9BC18B0083536A /* UpcomingLaunchesViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingLaunchesViewController.swift; sourceTree = "<group>"; };
 		3B9E17032E9BD6410083536A /* BackgroundSharedImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundSharedImageView.swift; sourceTree = "<group>"; };
 		3B9E17062E9BDCC80083536A /* UpcomingLaunchesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpcomingLaunchesViewModel.swift; sourceTree = "<group>"; };
@@ -102,7 +119,6 @@
 		3BCE4E642E939D3D00C36B66 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		3BCE4E672E939D3D00C36B66 /* HomeViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewController.swift; sourceTree = "<group>"; };
-		3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = Nova.xcdatamodel; sourceTree = "<group>"; };
 		3BCE4E7B2E93E28700C36B66 /* LaunchViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchViewController.swift; sourceTree = "<group>"; };
 		3BCE4E7F2E93E2CA00C36B66 /* LaunchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchView.swift; sourceTree = "<group>"; };
 		3BCE4E832E93E32500C36B66 /* UIView+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIView+Extension.swift"; sourceTree = "<group>"; };
@@ -143,6 +159,14 @@
 				3BF090A12E9C611200712A27 /* UpcomingLaunchDetailSectionType.swift */,
 			);
 			path = Enums;
+			sourceTree = "<group>";
+		};
+		3B7D501A2E9D2ADE00E23057 /* Header */ = {
+			isa = PBXGroup;
+			children = (
+				3B7D501B2E9D2AEC00E23057 /* UpcomingLaunchTableViewHeaderView.swift */,
+			);
+			path = Header;
 			sourceTree = "<group>";
 		};
 		3B9E16FC2E9BC14D0083536A /* Upcoming Launches */ = {
@@ -211,6 +235,7 @@
 			children = (
 				3B9E17132E9C40680083536A /* UpcomingLaunchesDetailView.swift */,
 				3BF090A52E9C67C100712A27 /* Cells */,
+				3B7D501A2E9D2ADE00E23057 /* Header */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -351,7 +376,6 @@
 				3BCE4E622E939D3D00C36B66 /* AppDelegate.swift */,
 				3BCE4E662E939D3D00C36B66 /* SceneDelegate.swift */,
 				3BCE4E632E939D3D00C36B66 /* Assets.xcassets */,
-				3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -444,7 +468,9 @@
 		3BCE4E852E93F19000C36B66 /* Shared */ = {
 			isa = PBXGroup;
 			children = (
-				3B4EB9852E9B184100C39A87 /* CardComponentView.swift */,
+				3B7D501D2E9D325D00E23057 /* EmptySharedView.swift */,
+				3B7D501F2E9D3F0700E23057 /* LoadingSharedView.swift */,
+				3B4EB9852E9B184100C39A87 /* CardSharedView.swift */,
 				3B9E17032E9BD6410083536A /* BackgroundSharedImageView.swift */,
 				3BC0F6FF2E9829D600454535 /* CollectionViewSectionSharedProtocol.swift */,
 				3BF090A32E9C676000712A27 /* TableViewSectionSharedProtocol.swift */,
@@ -456,6 +482,12 @@
 			isa = PBXGroup;
 			children = (
 				3BF090A62E9C67EB00712A27 /* OverviewSectionTableViewCell.swift */,
+				3B7D500E2E9CC6C300E23057 /* ProviderSectionTableViewCell.swift */,
+				3B7D50102E9CD3D200E23057 /* RocketSectionTableViewCell.swift */,
+				3B7D50122E9CDBEA00E23057 /* MissionSectionTableViewCell.swift */,
+				3B7D50142E9CDEC400E23057 /* PadSectionTableViewCell.swift */,
+				3B7D50162E9CE11000E23057 /* ProgramSectionTableViewCell.swift */,
+				3B7D50182E9CF5A500E23057 /* MissionPathSectionTableViewCell.swift */,
 			);
 			path = Cells;
 			sourceTree = "<group>";
@@ -548,10 +580,12 @@
 				3B9E170C2E9C1F7C0083536A /* UpcomingLaunchesView.swift in Sources */,
 				3B4EB97F2E9AA64200C39A87 /* UpcomingEventsSectionCollectionViewCell.swift in Sources */,
 				3BCE4E842E93E32500C36B66 /* UIView+Extension.swift in Sources */,
-				3B4EB9862E9B184100C39A87 /* CardComponentView.swift in Sources */,
+				3B4EB9862E9B184100C39A87 /* CardSharedView.swift in Sources */,
 				3B296F4A2E95305D00F0DA44 /* OnboardingType.swift in Sources */,
 				3BCE4E802E93E2CA00C36B66 /* LaunchView.swift in Sources */,
 				3BCE4E7C2E93E28700C36B66 /* LaunchViewController.swift in Sources */,
+				3B7D500F2E9CC6C300E23057 /* ProviderSectionTableViewCell.swift in Sources */,
+				3B7D50152E9CDEC400E23057 /* PadSectionTableViewCell.swift in Sources */,
 				3B4EB9792E9A9B9C00C39A87 /* ImageModel.swift in Sources */,
 				3BF090A22E9C611200712A27 /* UpcomingLaunchDetailSectionType.swift in Sources */,
 				3B4EB97B2E9A9CF000C39A87 /* AstronautsSectionCollectionViewCell.swift in Sources */,
@@ -560,7 +594,6 @@
 				3BCCB1452E96689600A1AABC /* HomeView.swift in Sources */,
 				3B4EB9812E9AA97F00C39A87 /* DateFormatter+Extension.swift in Sources */,
 				3B9E17162E9C407E0083536A /* UpcomingLaunchesDetailViewModel.swift in Sources */,
-				3BCE4E6B2E939D3D00C36B66 /* Nova.xcdatamodeld in Sources */,
 				3BBB3E042E9931DD001A7708 /* UpcomingLaunchesModel.swift in Sources */,
 				3B4EB9772E9A9B1800C39A87 /* AstronautsModel.swift in Sources */,
 				3BCCB14E2E96BCFD00A1AABC /* NewsModel.swift in Sources */,
@@ -568,13 +601,19 @@
 				3B4EB97D2E9AA3AC00C39A87 /* UpcomingEventsModel.swift in Sources */,
 				3BF090A72E9C67EB00712A27 /* OverviewSectionTableViewCell.swift in Sources */,
 				3BC0F7002E9829D600454535 /* CollectionViewSectionSharedProtocol.swift in Sources */,
+				3B7D50172E9CE11000E23057 /* ProgramSectionTableViewCell.swift in Sources */,
 				3BCCB1502E96BFBC00A1AABC /* ISO8601DateFormatter+Extension.swift in Sources */,
 				3B4EB9752E9A8FAF00C39A87 /* MissionsSectionCollectionViewCell.swift in Sources */,
 				3B9E17042E9BD6410083536A /* BackgroundSharedImageView.swift in Sources */,
 				3BCE4E6C2E939D3D00C36B66 /* SceneDelegate.swift in Sources */,
+				3B7D50202E9D3F0700E23057 /* LoadingSharedView.swift in Sources */,
 				3BCE4E6D2E939D3D00C36B66 /* HomeViewController.swift in Sources */,
 				3BC0F7092E983F7000454535 /* NewsSectionCollectionViewCell.swift in Sources */,
+				3B7D501E2E9D325D00E23057 /* EmptySharedView.swift in Sources */,
 				3BBB3E062E996C60001A7708 /* UpcomingLaunchSectionCollectionViewCell.swift in Sources */,
+				3B7D501C2E9D2AEC00E23057 /* UpcomingLaunchTableViewHeaderView.swift in Sources */,
+				3B7D50112E9CD3D200E23057 /* RocketSectionTableViewCell.swift in Sources */,
+				3B7D50132E9CDBEA00E23057 /* MissionSectionTableViewCell.swift in Sources */,
 				3BCCB1532E97075B00A1AABC /* HomeViewModel.swift in Sources */,
 				3B4EB9832E9B15E900C39A87 /* DateComponentsFormatter+Extension.swift in Sources */,
 				3BC0F70E2E98473800454535 /* SectionHeaderReusableView.swift in Sources */,
@@ -584,6 +623,7 @@
 				3BF090A42E9C676000712A27 /* TableViewSectionSharedProtocol.swift in Sources */,
 				3B9E16FF2E9BC18B0083536A /* UpcomingLaunchesViewController.swift in Sources */,
 				3BC0F6F92E97C78400454535 /* SectionGroupDirectionType.swift in Sources */,
+				3B7D50192E9CF5A500E23057 /* MissionPathSectionTableViewCell.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -819,19 +859,6 @@
 			productName = OnboardingKit;
 		};
 /* End XCSwiftPackageProductDependency section */
-
-/* Begin XCVersionGroup section */
-		3BCE4E652E939D3D00C36B66 /* Nova.xcdatamodeld */ = {
-			isa = XCVersionGroup;
-			children = (
-				3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */,
-			);
-			currentVersion = 3BCE4E692E939D3D00C36B66 /* Nova.xcdatamodel */;
-			path = Nova.xcdatamodeld;
-			sourceTree = "<group>";
-			versionGroupType = wrapper.xcdatamodel;
-		};
-/* End XCVersionGroup section */
 	};
 	rootObject = 3BCE4E3F2E939CE800C36B66 /* Project object */;
 }

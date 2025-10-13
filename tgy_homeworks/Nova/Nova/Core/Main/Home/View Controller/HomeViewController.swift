@@ -50,6 +50,18 @@ final class HomeViewController: UIViewController {
 
 extension HomeViewController: HomeViewDelegate {
     
+    func didSelectUpcomingLaunch(with launchID: String) {
+        
+        coordinator?.push(
+            UpcomingLaunchesDetailViewController(
+                coordinator: coordinator,
+                networkService: networkService,
+                upcomingLaunchID: launchID
+            )
+        )
+        
+    }
+    
     func didTappedAllUpcomingLaunchesButton(with upcomingLaunches: UpcomingLaunchesModel?) {
         
         coordinator?.push(
