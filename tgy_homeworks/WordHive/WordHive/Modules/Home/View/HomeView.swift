@@ -8,8 +8,9 @@
 import UIKit
 
 protocol HomeViewDelegate: AnyObject {
-    func didTapSearchButton()
+    func didTapSearchPlaceholderButton()
     func didTapAudioButton(for word: WordModel)
+    func didTapTodaysWordSection(word: String)
 }
 
 final class HomeView: UIView {
@@ -34,7 +35,7 @@ final class HomeView: UIView {
         return label
     }()
     
-    private lazy var searchButton: UIButton = {
+    private lazy var searchPlaceholderButton: UIButton = {
         var configuration = UIButton.Configuration.filled()
         configuration.baseBackgroundColor = .white
         configuration.baseForegroundColor = .systemGray
@@ -55,7 +56,7 @@ final class HomeView: UIView {
         button.layer.shadowRadius = 4
         button.layer.shadowOpacity = 0.1
         
-        button.addTarget(self, action: #selector(searchButtonTapped), for: .touchUpInside)
+        button.addTarget(self, action: #selector(searchPlaceholderButtonTapped), for: .touchUpInside)
         
         return button
     }()
@@ -63,6 +64,7 @@ final class HomeView: UIView {
     private lazy var homeCollectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: createCompositionalLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
+        collectionView.delegate = self
         collectionView.showsVerticalScrollIndicator = false
         collectionView.backgroundColor = .clear
         return collectionView
@@ -123,6 +125,26 @@ extension HomeView: TodaysWordSectionCollectionViewCellDelegate {
     
 }
 
+extension HomeView: UICollectionViewDelegate {
+    
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        guard let item = collectionViewDataSource?.itemIdentifier(for: indexPath) else { return }
+        
+        switch item {
+        case .todaysWord(let todaysWord):
+            
+            guard let word = todaysWord.word else { return }
+                        
+            delegate?.didTapTodaysWordSection(word: word)
+            
+        default:
+            break
+        }
+        
+    }
+    
+}
+
 private extension HomeView {
     
     func setUpView() {
@@ -133,7 +155,7 @@ private extension HomeView {
         
         headerBackgroundView.addSubViews(
             appTitleLabel,
-            searchButton
+            searchPlaceholderButton
         )
         
         addSubViews(
@@ -155,10 +177,10 @@ private extension HomeView {
             appTitleLabel.centerXAnchor.constraint(equalTo: headerBackgroundView.centerXAnchor),
             appTitleLabel.centerYAnchor.constraint(equalTo: headerBackgroundView.centerYAnchor, constant: -20),
             
-            searchButton.topAnchor.constraint(equalTo: appTitleLabel.bottomAnchor, constant: 20),
-            searchButton.centerXAnchor.constraint(equalTo: headerBackgroundView.centerXAnchor),
-            searchButton.widthAnchor.constraint(equalTo: headerBackgroundView.widthAnchor, multiplier: 0.85),
-            searchButton.heightAnchor.constraint(equalToConstant: 50),
+            searchPlaceholderButton.topAnchor.constraint(equalTo: appTitleLabel.bottomAnchor, constant: 20),
+            searchPlaceholderButton.centerXAnchor.constraint(equalTo: headerBackgroundView.centerXAnchor),
+            searchPlaceholderButton.widthAnchor.constraint(equalTo: headerBackgroundView.widthAnchor, multiplier: 0.85),
+            searchPlaceholderButton.heightAnchor.constraint(equalToConstant: 50),
             
             homeCollectionView.topAnchor.constraint(equalTo: headerBackgroundView.bottomAnchor, constant: 8),
             homeCollectionView.leadingAnchor.constraint(equalTo: leadingAnchor),
@@ -194,8 +216,8 @@ private extension HomeView {
         
     }
     
-    @objc private func searchButtonTapped() {
-        delegate?.didTapSearchButton()
+    @objc private func searchPlaceholderButtonTapped() {
+        delegate?.didTapSearchPlaceholderButton()
     }
     
 }

@@ -13,8 +13,9 @@ protocol HomePresenterProtocol {
     var router: HomeRouterProtocol? { get set }
     
     func viewDidLoad()
-    func didTapSearchButton()
+    func didTapSearchPlaceholderButton()
     func didTapAudioButton(urlString: String?)
+    func didTapTodaysWordSection(word: String)
 }
 
 
@@ -35,12 +36,16 @@ final class HomePresenter: HomePresenterProtocol {
         interactor?.fetchHomeData()
     }
     
-    func didTapSearchButton() {
+    func didTapSearchPlaceholderButton() {
         router?.navigate(to: .search)
     }
     
     func didTapAudioButton(urlString: String?) {
         audioService.playAudio(from: urlString)
+    }
+    
+    func didTapTodaysWordSection(word: String) {
+        router?.navigate(to: .searchDetail)
     }
     
 }

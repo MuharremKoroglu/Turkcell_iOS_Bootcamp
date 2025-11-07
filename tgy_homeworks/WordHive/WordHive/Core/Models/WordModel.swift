@@ -41,6 +41,7 @@ nonisolated enum SpeechTypes: String, Decodable, Hashable {
     case noun
     case verb
     case adjective
+    case adverb
     case interjection
     case unknown
     

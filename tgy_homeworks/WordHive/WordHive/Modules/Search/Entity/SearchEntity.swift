@@ -6,3 +6,5 @@
 //
 
 import Foundation
+
+// No specific entity needed for Search module as it mainly handles navigation and recent searches

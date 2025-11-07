@@ -66,8 +66,8 @@ extension HomeViewController: HomeViewControllerProtocol {
 
 extension HomeViewController: HomeViewDelegate {
     
-    func didTapSearchButton() {
-        presenter?.didTapSearchButton()
+    func didTapSearchPlaceholderButton() {
+        presenter?.didTapSearchPlaceholderButton()
     }
     
     func didTapAudioButton(for word: WordModel) {
@@ -77,6 +77,10 @@ extension HomeViewController: HomeViewDelegate {
         })
         
         presenter?.didTapAudioButton(urlString: availableAudio?.audio)
+    }
+    
+    func didTapTodaysWordSection(word: String) {
+        presenter?.didTapTodaysWordSection(word: word)
     }
 
 }

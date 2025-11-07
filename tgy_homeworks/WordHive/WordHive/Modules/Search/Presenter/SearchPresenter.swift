@@ -12,7 +12,9 @@ protocol SearchPresenterProtocol: AnyObject {
     var interactor: SearchInteractorInputProtocol? { get set }
     var router: SearchRouterProtocol? { get set }
     
-    
+    func viewDidLoad()
+    func didTapSearchButton(word: String)
+    func didTapRecentSearchCell(word: String)
 }
 
 final class SearchPresenter: SearchPresenterProtocol {
@@ -21,10 +23,33 @@ final class SearchPresenter: SearchPresenterProtocol {
     var interactor: SearchInteractorInputProtocol?
     var router: SearchRouterProtocol?
     
+    func viewDidLoad() {
+        interactor?.fetchRecentSearches()
+    }
+    
+    func didTapSearchButton(word: String) {
+        
+        let trimmedWord = word.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        interactor?.saveSearch(trimmedWord)
+        router?.navigateToSearchDetail()
+        
+    }
+    
+    func didTapRecentSearchCell(word: String) {
+        
+        let trimmedWord = word.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        router?.navigateToSearchDetail()
+
+    }
+    
 }
 
 extension SearchPresenter: SearchInteractorOutputProtocol {
     
-    
+    func didFetchRecentSearches(_ searches: [String]) {
+        view?.displayRecentSearches(searches)
+    }
     
 }

@@ -9,6 +9,7 @@ import UIKit
 
 protocol SearchRouterProtocol: AnyObject {
     static func createSearchModule() -> UIViewController
+    func navigateToSearchDetail()
 }
     
 final class SearchRouter: SearchRouterProtocol {
@@ -19,7 +20,10 @@ final class SearchRouter: SearchRouterProtocol {
         
         let view = SearchViewController()
         let presenter = SearchPresenter()
-        let interactor = SearchInteractor()
+        
+        let service = DependencyContainerManager.recentSearchesService
+        let interactor = SearchInteractor(service: service)
+        
         let router = SearchRouter()
         
         view.presenter = presenter
@@ -31,6 +35,11 @@ final class SearchRouter: SearchRouterProtocol {
         
         return view
         
+    }
+    
+    func navigateToSearchDetail() {
+        let searchDetailModule = SearchDetailRouter.createSearchModule()
+        view?.navigationController?.pushViewController(searchDetailModule, animated: true)
     }
     
 }

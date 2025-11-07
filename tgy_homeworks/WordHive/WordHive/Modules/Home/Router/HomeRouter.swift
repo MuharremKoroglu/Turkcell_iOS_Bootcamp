@@ -51,7 +51,8 @@ final class HomeRouter: HomeRouterProtocol {
             let searchModule = SearchRouter.createSearchModule()
             view?.navigationController?.pushViewController(searchModule, animated: true)
         case .searchDetail:
-            print("Search Detail Bölümüne gidildi!!")
+            let searchDetailModule = SearchDetailRouter.createSearchModule()
+            view?.navigationController?.pushViewController(searchDetailModule, animated: true)
         }
     }
     
