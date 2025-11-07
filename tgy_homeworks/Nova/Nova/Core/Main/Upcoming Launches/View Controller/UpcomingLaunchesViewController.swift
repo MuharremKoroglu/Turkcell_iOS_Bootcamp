@@ -50,6 +50,8 @@ extension UpcomingLaunchesViewController: UpcomingLaunchesViewDelegate {
     
     func didTappedUpcomingLaunch(with launchID: String) {
         
+        print("Launch id : \(launchID)")
+        
         coordinator?.push(
             UpcomingLaunchesDetailViewController(
                 coordinator: coordinator,

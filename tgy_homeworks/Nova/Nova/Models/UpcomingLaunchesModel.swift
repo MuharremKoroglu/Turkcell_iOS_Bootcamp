@@ -156,7 +156,7 @@ nonisolated struct LaunchRocketConfigurationModel: Decodable, Hashable {
     let minStage: Int?
     let maxStage: Int?
     let lenght: Int?
-    let diameter: Int?
+    let diameter: Double?
     let maidenFlight: String?
     let launchMass: Int?
     let leoCapacity: Int?

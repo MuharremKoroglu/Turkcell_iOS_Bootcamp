@@ -26,7 +26,7 @@ extension RequestService: Request {
         case .news:
             "https://api.spaceflightnewsapi.net"
         case .upcomingLaunches, .missions, .astronauts, .upcomingEvents, .upcomingLaunch:
-            "https://ll.thespacedevs.com"
+            "https://lldev.thespacedevs.com"
         }
     }
     

@@ -64,6 +64,8 @@ final class HomeViewModel: HomeViewModelProtocol {
                 request: RequestService.upcomingLaunches(limit: 10)
             )
             
+            //print("Upcoming Launches: \(upcomingLaunches)")
+            
             missions = try await networkService.performRequest(
                 request: RequestService.missions(limit: 5)
             )
