@@ -10,7 +10,7 @@ import UIKit
 final class EmptySharedView: UIView {
 
     private let emptyStateImageView: UIImageView = {
-        let iconConfig = UIImage.SymbolConfiguration(pointSize: 64, weight: .bold)
+        let iconConfig = UIImage.SymbolConfiguration(pointSize: 72, weight: .medium)
         let iconImage = UIImage(systemName: "magnifyingglass", withConfiguration: iconConfig)
         
         let imageView = UIImageView()
@@ -26,7 +26,7 @@ final class EmptySharedView: UIView {
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = UIFont.systemFont(ofSize: 22, weight: .bold)
-        label.textColor = .white
+        label.textColor = .obsidianGray
         label.textAlignment = .center
         label.numberOfLines = 0
         return label
@@ -105,9 +105,6 @@ private extension EmptySharedView {
     func setUpConstraints() {
         
         NSLayoutConstraint.activate([
-            
-            emptyStateImageView.heightAnchor.constraint(equalToConstant: 160),
-            emptyStateImageView.widthAnchor.constraint(equalToConstant: 160),
             
             mainStackView.centerXAnchor.constraint(equalTo: centerXAnchor),
             mainStackView.centerYAnchor.constraint(equalTo: centerYAnchor),

@@ -26,6 +26,7 @@ final class RecentSearchesTableViewCell: UITableViewCell {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: 16, weight: .medium)
         label.textColor = .obsidianGray
+        label.accessibilityIdentifier = "RecentSearchWordLabel"
         return label
     }()
     

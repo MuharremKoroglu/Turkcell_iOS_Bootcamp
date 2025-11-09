@@ -10,7 +10,7 @@ import UIKit
 final class LoadingSharedView: UIView {
 
     private let backgroundVisualEffectView: UIVisualEffectView = {
-        let blurEffect = UIBlurEffect(style: .systemMaterial)
+        let blurEffect = UIBlurEffect(style: .systemMaterialDark)
         let view = UIVisualEffectView(effect: blurEffect)
         view.translatesAutoresizingMaskIntoConstraints = false
         return view

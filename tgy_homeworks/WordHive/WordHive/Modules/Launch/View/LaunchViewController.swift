@@ -20,6 +20,9 @@ final class LaunchViewController: UIViewController {
         imageView.translatesAutoresizingMaskIntoConstraints = false
         imageView.image = UIImage(resource: .wordHiveLogo)
         imageView.contentMode = .scaleAspectFit
+        imageView.accessibilityIdentifier = "LaunchLogoImageView"
+        imageView.isAccessibilityElement = true
+        imageView.accessibilityLabel = "Word Hive Logo"
         return imageView
     }()
     

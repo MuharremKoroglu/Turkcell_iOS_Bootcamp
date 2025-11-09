@@ -50,6 +50,7 @@ final class HomeView: UIView {
         
         let button = UIButton(configuration: configuration)
         button.translatesAutoresizingMaskIntoConstraints = false
+        button.accessibilityIdentifier = "HomeSearchPlaceholderButton"
         
         button.layer.shadowColor = UIColor.black.cgColor
         button.layer.shadowOffset = CGSize(width: 0, height: 2)

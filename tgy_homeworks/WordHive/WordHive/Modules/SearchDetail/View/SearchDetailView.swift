@@ -28,6 +28,7 @@ final class SearchDetailView: UIView {
         label.translatesAutoresizingMaskIntoConstraints = false
         label.font = .systemFont(ofSize: 40, weight: .heavy)
         label.textColor = .darkGray
+        label.accessibilityIdentifier = "SearchDetailWordLabel"
         return label
     }()
     

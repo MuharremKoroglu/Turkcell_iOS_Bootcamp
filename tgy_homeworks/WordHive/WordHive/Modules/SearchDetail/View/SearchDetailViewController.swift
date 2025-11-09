@@ -19,13 +19,9 @@ protocol SearchDetailViewControllerProtocol: AnyObject {
     func hideLoading()
 }
 
-final class SearchDetailViewController: UIViewController {
+final class SearchDetailViewController: BaseViewController {
     
     private let searchDetailView = SearchDetailView(frame: .zero)
-    
-    private let loadingSharedView = LoadingSharedView(frame: .zero)
-    
-    private let emptySharedView = EmptySharedView(frame: .zero)
     
     var presenter: SearchDetailPresenterProtocol?
 
@@ -61,10 +57,12 @@ extension SearchDetailViewController: SearchDetailViewControllerProtocol {
     }
     
     func displayError(with error: EmptyViewTypes) {
+        searchDetailView.isHidden = true
         emptySharedView.show(type: error)
     }
     
     func showLoading() {
+        emptySharedView.hide()
         loadingSharedView.startAnimating()
     }
     
@@ -95,9 +93,7 @@ private extension SearchDetailViewController {
         view.backgroundColor = .porcelainWhite
         
         view.addSubViews(
-            searchDetailView,
-            loadingSharedView,
-            emptySharedView
+            searchDetailView
         )
         
     }
@@ -111,16 +107,6 @@ private extension SearchDetailViewController {
             searchDetailView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             searchDetailView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             searchDetailView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            
-            loadingSharedView.topAnchor.constraint(equalTo: view.topAnchor),
-            loadingSharedView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            loadingSharedView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            loadingSharedView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            
-            emptySharedView.topAnchor.constraint(equalTo: view.topAnchor),
-            emptySharedView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            emptySharedView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            emptySharedView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
         ])
         

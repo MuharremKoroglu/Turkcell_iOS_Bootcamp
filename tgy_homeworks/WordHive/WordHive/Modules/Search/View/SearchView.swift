@@ -60,6 +60,7 @@ final class SearchView: UIView {
         textField.tintColor = .softHoney
         textField.borderStyle = .none
         textField.backgroundColor = .clear
+        textField.accessibilityIdentifier = "SearchTextField"
         textField.addTarget(self, action: #selector(didTextFieldChanged), for: .editingChanged)
         return textField
     }()
@@ -94,6 +95,7 @@ final class SearchView: UIView {
     private lazy var recentSearchesTableView: UITableView = {
         let tableView = UITableView()
         tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.accessibilityIdentifier = "RecentSearchesTableView"
         tableView.register(
             RecentSearchesTableViewCell.self,
             forCellReuseIdentifier: RecentSearchesTableViewCell.identifier
@@ -119,6 +121,7 @@ final class SearchView: UIView {
         
         let button = UIButton(configuration: configuration)
         button.translatesAutoresizingMaskIntoConstraints = false
+        button.accessibilityIdentifier = "SearchButton"
         
         button.layer.shadowColor = UIColor.black.cgColor
         button.layer.shadowOffset = CGSize(width: 0, height: 2)
