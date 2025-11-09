@@ -13,6 +13,8 @@ protocol HomeViewControllerProtocol: AnyObject {
         trendingWords: [ScoredWordModel],
         confusedWords: [ConfusedWordsModel]
     )
+    func displayError(with error: EmptyViewTypes)
+    
     func showLoading()
     func hideLoading()
 }
@@ -21,7 +23,9 @@ final class HomeViewController: UIViewController {
     
     private let homeView = HomeView(frame: .zero)
     
-    private let loadingView = LoadingSharedView(frame: .zero)
+    private let loadingSharedView = LoadingSharedView(frame: .zero)
+    
+    private let emptySharedView = EmptySharedView(frame: .zero)
     
     var presenter: HomePresenterProtocol?
 
@@ -53,12 +57,17 @@ extension HomeViewController: HomeViewControllerProtocol {
         
     }
     
+    func displayError(with error: EmptyViewTypes) {
+        homeView.isHidden = true
+        emptySharedView.show(type: error)
+    }
+    
     func showLoading() {
-        loadingView.startAnimating()
+        loadingSharedView.startAnimating()
     }
     
     func hideLoading() {
-        loadingView.stopAnimating()
+        loadingSharedView.stopAnimating()
         homeView.isHidden = false
     }
     
@@ -95,7 +104,8 @@ private extension HomeViewController {
         
         view.addSubViews(
             homeView,
-            loadingView
+            loadingSharedView,
+            emptySharedView
         )
 
     }
@@ -109,10 +119,15 @@ private extension HomeViewController {
             homeView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             homeView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
             
-            loadingView.topAnchor.constraint(equalTo: view.topAnchor),
-            loadingView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            loadingView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            loadingView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            loadingSharedView.topAnchor.constraint(equalTo: view.topAnchor),
+            loadingSharedView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            loadingSharedView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            loadingSharedView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+            
+            emptySharedView.topAnchor.constraint(equalTo: view.topAnchor),
+            emptySharedView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            emptySharedView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            emptySharedView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
 
         ])
         
@@ -121,8 +136,7 @@ private extension HomeViewController {
     func setUpDelegates() {
         homeView.delegate = self
     }
-    
-    
+
 }
 
 

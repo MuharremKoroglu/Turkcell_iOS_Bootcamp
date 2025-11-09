@@ -16,11 +16,10 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let windowsScene = (scene as? UIWindowScene) else { return }
         
         let window = UIWindow(windowScene: windowsScene)
-        let homeModule = HomeRouter.createHomeModule()
-        let homeModuleNavigationController = UINavigationController(rootViewController: homeModule)
-        window.rootViewController = homeModuleNavigationController
-        self.window = window
+        let launchModule = LaunchRouter.createLaunchModule()
+        window.rootViewController = launchModule
         window.makeKeyAndVisible()
+        self.window = window
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

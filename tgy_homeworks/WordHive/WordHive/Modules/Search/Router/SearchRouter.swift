@@ -9,7 +9,7 @@ import UIKit
 
 protocol SearchRouterProtocol: AnyObject {
     static func createSearchModule() -> UIViewController
-    func navigateToSearchDetail()
+    func navigateToSearchDetail(with word: String)
 }
     
 final class SearchRouter: SearchRouterProtocol {
@@ -37,8 +37,8 @@ final class SearchRouter: SearchRouterProtocol {
         
     }
     
-    func navigateToSearchDetail() {
-        let searchDetailModule = SearchDetailRouter.createSearchModule()
+    func navigateToSearchDetail(with word: String) {
+        let searchDetailModule = SearchDetailRouter.createSearchModule(with: word)
         view?.navigationController?.pushViewController(searchDetailModule, animated: true)
     }
     

@@ -8,18 +8,27 @@
 import UIKit
 
 protocol SearchDetailRouterProtocol: AnyObject {
-    static func createSearchModule() -> UIViewController
+    static func createSearchModule(with word: String) -> UIViewController
 }
 
 final class SearchDetailRouter: SearchDetailRouterProtocol {
     
     weak var view: UIViewController?
     
-    static func createSearchModule() -> UIViewController {
+    static func createSearchModule(with word: String) -> UIViewController {
         
         let view = SearchDetailViewController()
-        let presenter = SearchDetailPresenter()
-        let interactor = SearchDetailInteractor()
+        
+        let audioService = DependencyContainerManager.audioService
+        
+        let presenter = SearchDetailPresenter(
+            initialWord: word,
+            audioService: audioService
+        )
+        
+        let service = DependencyContainerManager.networkService
+        let interactor = SearchDetailInteractor(service: service)
+        
         let router = SearchDetailRouter()
         
         view.presenter = presenter

@@ -46,7 +46,7 @@ final class HomeView: UIView {
         
         var container = AttributeContainer()
         container.font = UIFont.systemFont(ofSize: 16, weight: .medium)
-        configuration.attributedTitle = AttributedString("Search a new word", attributes: container)
+        configuration.attributedTitle = AttributedString("Explore the Hive", attributes: container)
         
         let button = UIButton(configuration: configuration)
         button.translatesAutoresizingMaskIntoConstraints = false
@@ -61,6 +61,15 @@ final class HomeView: UIView {
         return button
     }()
     
+    private lazy var headerStackView: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [appTitleLabel, searchPlaceholderButton])
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .vertical
+        stackView.alignment = .center
+        stackView.spacing = 12
+        return stackView
+    }()
+    
     private lazy var homeCollectionView: UICollectionView = {
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: createCompositionalLayout())
         collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -70,7 +79,7 @@ final class HomeView: UIView {
         return collectionView
     }()
     
-    private var collectionViewDataSource: UICollectionViewDiffableDataSource<HomeSectionType, HomeItemType>?
+    private var collectionViewDataSource: UICollectionViewDiffableDataSource<HomeSectionTypes, HomeItemTypes>?
     
     private var todaysWord: WordModel?
     private var trendingWords: [ScoredWordModel] = []
@@ -154,8 +163,7 @@ private extension HomeView {
         isHidden = true
         
         headerBackgroundView.addSubViews(
-            appTitleLabel,
-            searchPlaceholderButton
+            headerStackView
         )
         
         addSubViews(
@@ -174,11 +182,10 @@ private extension HomeView {
             headerBackgroundView.trailingAnchor.constraint(equalTo: trailingAnchor),
             headerBackgroundView.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 0.3),
             
-            appTitleLabel.centerXAnchor.constraint(equalTo: headerBackgroundView.centerXAnchor),
-            appTitleLabel.centerYAnchor.constraint(equalTo: headerBackgroundView.centerYAnchor, constant: -20),
+            headerStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 12),
+            headerStackView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 8),
+            headerStackView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -8),
             
-            searchPlaceholderButton.topAnchor.constraint(equalTo: appTitleLabel.bottomAnchor, constant: 20),
-            searchPlaceholderButton.centerXAnchor.constraint(equalTo: headerBackgroundView.centerXAnchor),
             searchPlaceholderButton.widthAnchor.constraint(equalTo: headerBackgroundView.widthAnchor, multiplier: 0.85),
             searchPlaceholderButton.heightAnchor.constraint(equalToConstant: 50),
             
@@ -194,9 +201,9 @@ private extension HomeView {
     func setUpCellRegistration() {
         
         homeCollectionView.register(
-            SectionHeaderReusableView.self,
+            SectionHeaderSharedReusableView.self,
             forSupplementaryViewOfKind: UICollectionView.elementKindSectionHeader,
-            withReuseIdentifier: SectionHeaderReusableView.identifier
+            withReuseIdentifier: SectionHeaderSharedReusableView.identifier
         )
         
         homeCollectionView.register(
@@ -235,7 +242,7 @@ private extension HomeView {
     
     func getSection(for index: Int) -> NSCollectionLayoutSection? {
         
-        guard let sectionType = HomeSectionType(rawValue: index) else { return nil }
+        guard let sectionType = HomeSectionTypes(rawValue: index) else { return nil }
         
         switch sectionType {
         case .todaysWord:
@@ -287,15 +294,15 @@ private extension HomeView {
     func createTrendingWordsSection() -> NSCollectionLayoutSection {
         
         let item = layoutManager.createItem(
-            width: .fractionalWidth(1),
-            height: .estimated(50),
+            width: .estimated(150),
+            height: .fractionalHeight(1),
             insets: .zero
         )
         
         let group = layoutManager.createGroup(
             direction: .horizontal,
-            width: .fractionalWidth(0.5),
-            height: .estimated(50),
+            width: .estimated(150),
+            height: .absolute(60),
             interItemSpacing: 0,
             subitems: [item]
         )
@@ -370,6 +377,7 @@ private extension HomeView {
                 
                 switch item {
                 case .todaysWord(let word):
+                    
                     let cell = self.configureCell(
                         TodaysWordSectionCollectionViewCell.self,
                         with: word,
@@ -377,20 +385,25 @@ private extension HomeView {
                     )
                     cell.delegate = self
                     return cell
+                    
                 case .trendingWords(let words):
+                    
                     let cell = self.configureCell(
                         TrendingWordsSectionCollectionViewCell.self,
                         with: words,
                         for: indexPath
                     )
                     return cell
+                    
                 case .confusedWords(let words):
+                    
                     let cell = self.configureCell(
                         ConfusedWordsSectionCollectionViewCell.self,
                         with: words,
                         for: indexPath
                     )
                     return cell
+                    
                 }
             })
         
@@ -401,15 +414,15 @@ private extension HomeView {
                 
                 guard let header = collectionView.dequeueReusableSupplementaryView(
                     ofKind: kind,
-                    withReuseIdentifier: SectionHeaderReusableView.identifier,
+                    withReuseIdentifier: SectionHeaderSharedReusableView.identifier,
                     for: indexPath
-                ) as? SectionHeaderReusableView else {
+                ) as? SectionHeaderSharedReusableView else {
                     return nil
                 }
                 
                 let section = self?.collectionViewDataSource?.snapshot().sectionIdentifiers[indexPath.section]
                 
-                header.configure(with: section)
+                header.configure(with: section?.title)
                 
                 return header
 
@@ -423,9 +436,9 @@ private extension HomeView {
     
     func updateDataSource() {
         
-        var snapshot = NSDiffableDataSourceSnapshot<HomeSectionType, HomeItemType>()
+        var snapshot = NSDiffableDataSourceSnapshot<HomeSectionTypes, HomeItemTypes>()
         
-        let sections = HomeSectionType.allCases
+        let sections = HomeSectionTypes.allCases
         
         snapshot.appendSections(sections)
         
@@ -437,17 +450,17 @@ private extension HomeView {
         
     }
     
-    func todaysWordItem() -> [HomeItemType] {
+    func todaysWordItem() -> [HomeItemTypes] {
         guard let todaysWord else { return [] }
-        return [HomeItemType.todaysWord(todaysWord)]
+        return [HomeItemTypes.todaysWord(todaysWord)]
     }
     
-    func trendingWordsItem() -> [HomeItemType] {
-        return trendingWords.map({ HomeItemType.trendingWords($0)})
+    func trendingWordsItem() -> [HomeItemTypes] {
+        return trendingWords.map({ HomeItemTypes.trendingWords($0)})
     }
     
-    func confusedWordsItem() -> [HomeItemType] {
-        return confusedWords.map({ HomeItemType.confusedWords($0)})
+    func confusedWordsItem() -> [HomeItemTypes] {
+        return confusedWords.map({ HomeItemTypes.confusedWords($0)})
     }
     
     func configureCell<T: CollectionViewSectionSharedProtocol>(

@@ -32,7 +32,7 @@ final class SearchPresenter: SearchPresenterProtocol {
         let trimmedWord = word.trimmingCharacters(in: .whitespacesAndNewlines)
         
         interactor?.saveSearch(trimmedWord)
-        router?.navigateToSearchDetail()
+        router?.navigateToSearchDetail(with: trimmedWord)
         
     }
     
@@ -40,7 +40,7 @@ final class SearchPresenter: SearchPresenterProtocol {
         
         let trimmedWord = word.trimmingCharacters(in: .whitespacesAndNewlines)
         
-        router?.navigateToSearchDetail()
+        router?.navigateToSearchDetail(with: trimmedWord)
 
     }
     

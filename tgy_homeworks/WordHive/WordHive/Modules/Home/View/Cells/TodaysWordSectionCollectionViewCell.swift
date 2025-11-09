@@ -19,12 +19,13 @@ final class TodaysWordSectionCollectionViewCell: UICollectionViewCell {
     
     private let cardView = CardSharedView(frame: .zero)
     
-    private lazy var audioButton: UIButton = {
-        let button = UIButton()
-        button.translatesAutoresizingMaskIntoConstraints = false
-        let config = UIImage.SymbolConfiguration(pointSize: 32, weight: .medium)
-        button.setImage(UIImage(systemName: "speaker.wave.2.circle.fill", withConfiguration: config), for: .normal)
-        button.addTarget(self, action: #selector(didTappedAudioButton), for: .touchUpInside)
+    private lazy var audioSharedButton: AudioSharedButton = {
+        let button = AudioSharedButton(
+            buttonColor: .softHoney,
+            pointSize: 32,
+            target: self,
+            action: #selector(didTappedAudioButton)
+        )
         return button
     }()
     
@@ -88,15 +89,9 @@ extension TodaysWordSectionCollectionViewCell: CollectionViewSectionSharedProtoc
         })
         
         if availableAudio?.audio != nil {
-            
-            audioButton.isEnabled = true
-            audioButton.tintColor = .softHoney
-            
+            audioSharedButton.enabled()
         } else {
-            
-            audioButton.isEnabled = false
-            audioButton.tintColor = .systemGray4
-            
+            audioSharedButton.disabled()
         }
                 
         var uniquePartsOfSpeech = Set<String>()
@@ -131,7 +126,7 @@ private extension TodaysWordSectionCollectionViewCell {
         
         cardView.addSubViews(
             mainStackView,
-            audioButton
+            audioSharedButton
         )
 
     }
@@ -145,8 +140,8 @@ private extension TodaysWordSectionCollectionViewCell {
             cardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
             cardView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8),
             
-            audioButton.topAnchor.constraint(equalTo: cardView.topAnchor, constant: 20),
-            audioButton.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
+            audioSharedButton.topAnchor.constraint(equalTo: cardView.topAnchor, constant: 20),
+            audioSharedButton.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
             
             mainStackView.topAnchor.constraint(equalTo: cardView.topAnchor, constant: 24),
             mainStackView.leadingAnchor.constraint(equalTo: cardView.leadingAnchor, constant: 24),

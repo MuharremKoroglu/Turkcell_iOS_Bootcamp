@@ -24,6 +24,16 @@ final class SearchView: UIView {
         return view
     }()
     
+    private let headerTitleLabel: UILabel = {
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.text = "Explore the Hive"
+        label.font = UIFont.systemFont(ofSize: 36, weight: .heavy)
+        label.textColor = .darkGray
+        label.textAlignment = .center
+        return label
+    }()
+    
     private let searchTextFieldBackgroundView: UIView = {
         let view = UIView()
         view.translatesAutoresizingMaskIntoConstraints = false
@@ -60,6 +70,15 @@ final class SearchView: UIView {
         stackView.axis = .horizontal
         stackView.spacing = 8
         stackView.alignment = .center
+        return stackView
+    }()
+    
+    private lazy var headerStackView: UIStackView = {
+        let stackView = UIStackView(arrangedSubviews: [headerTitleLabel, searchTextFieldBackgroundView])
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .vertical
+        stackView.alignment = .center
+        stackView.spacing = 12
         return stackView
     }()
     
@@ -179,9 +198,10 @@ private extension SearchView {
         
         searchTextFieldBackgroundView.addSubview(searchStackView)
         
+        headerBackgroundView.addSubview(headerStackView)
+        
         addSubViews(
             headerBackgroundView,
-            searchTextFieldBackgroundView,
             titleLabel,
             recentSearchesTableView,
             searchButton
@@ -198,9 +218,11 @@ private extension SearchView {
             headerBackgroundView.trailingAnchor.constraint(equalTo: trailingAnchor),
             headerBackgroundView.heightAnchor.constraint(equalTo: heightAnchor, multiplier: 0.3),
             
-            searchTextFieldBackgroundView.centerYAnchor.constraint(equalTo: headerBackgroundView.centerYAnchor, constant: 48),
-            searchTextFieldBackgroundView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 32),
-            searchTextFieldBackgroundView.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -32),
+            headerStackView.topAnchor.constraint(equalTo: safeAreaLayoutGuide.topAnchor, constant: 12),
+            headerStackView.leadingAnchor.constraint(equalTo: headerBackgroundView.leadingAnchor, constant: 8),
+            headerStackView.trailingAnchor.constraint(equalTo: headerBackgroundView.trailingAnchor, constant: -8),
+            
+            searchTextFieldBackgroundView.widthAnchor.constraint(equalTo: headerBackgroundView.widthAnchor, multiplier: 0.85),
             searchTextFieldBackgroundView.heightAnchor.constraint(equalToConstant: 50),
             
             searchStackView.topAnchor.constraint(equalTo: searchTextFieldBackgroundView.topAnchor, constant: 8),

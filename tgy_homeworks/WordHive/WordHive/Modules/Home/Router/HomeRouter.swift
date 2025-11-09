@@ -10,7 +10,7 @@ import UIKit
 enum Routes {
     
     case search
-    case searchDetail
+    case searchDetail(word: String)
     
 }
 
@@ -50,8 +50,8 @@ final class HomeRouter: HomeRouterProtocol {
         case .search:
             let searchModule = SearchRouter.createSearchModule()
             view?.navigationController?.pushViewController(searchModule, animated: true)
-        case .searchDetail:
-            let searchDetailModule = SearchDetailRouter.createSearchModule()
+        case .searchDetail(let word):
+            let searchDetailModule = SearchDetailRouter.createSearchModule(with: word)
             view?.navigationController?.pushViewController(searchDetailModule, animated: true)
         }
     }

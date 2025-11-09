@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum HomeSectionType: Int, CaseIterable {
+enum HomeSectionTypes: Int, CaseIterable {
     
     case todaysWord
     case trendingWords

@@ -7,10 +7,10 @@
 
 import UIKit
 
-class LoadingSharedView: UIView {
+final class LoadingSharedView: UIView {
 
     private let backgroundVisualEffectView: UIVisualEffectView = {
-        let blurEffect = UIBlurEffect(style: .systemMaterialDark)
+        let blurEffect = UIBlurEffect(style: .systemMaterial)
         let view = UIVisualEffectView(effect: blurEffect)
         view.translatesAutoresizingMaskIntoConstraints = false
         return view
@@ -19,7 +19,7 @@ class LoadingSharedView: UIView {
     private let activityIndicator: UIActivityIndicatorView = {
         let indicator = UIActivityIndicatorView(style: .large)
         indicator.translatesAutoresizingMaskIntoConstraints = false
-        indicator.color = .white
+        indicator.color = .softHoney
         indicator.hidesWhenStopped = true
         return indicator
     }()

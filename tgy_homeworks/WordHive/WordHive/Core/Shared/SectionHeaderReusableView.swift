@@ -7,9 +7,9 @@
 
 import UIKit
 
-final class SectionHeaderReusableView: UICollectionReusableView {
+final class SectionHeaderSharedReusableView: UICollectionReusableView {
     
-    static let identifier: String = "SectionHeaderReusableView"
+    static let identifier: String = "SectionHeaderSharedReusableView"
     
     private let titleLabel: UILabel = {
         let label = UILabel()
@@ -33,17 +33,17 @@ final class SectionHeaderReusableView: UICollectionReusableView {
 
 }
 
-extension SectionHeaderReusableView {
+extension SectionHeaderSharedReusableView {
     
-    func configure(with section: HomeSectionType?) {
+    func configure(with title: String?) {
         
-        titleLabel.text = section?.title
+        titleLabel.text = title ?? ""
         
     }
     
 }
 
-private extension SectionHeaderReusableView {
+private extension SectionHeaderSharedReusableView {
     
     func setUpReusableView() {
         

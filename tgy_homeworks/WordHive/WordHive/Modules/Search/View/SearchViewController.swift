@@ -56,7 +56,9 @@ private extension SearchViewController {
         navigationItem.backButtonTitle = ""
         navigationController?.navigationBar.tintColor = .white
         
-        view.addSubview(searchView)
+        view.addSubViews(
+            searchView
+        )
 
     }
     

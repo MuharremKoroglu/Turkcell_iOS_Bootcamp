@@ -18,7 +18,6 @@ protocol HomePresenterProtocol {
     func didTapTodaysWordSection(word: String)
 }
 
-
 final class HomePresenter: HomePresenterProtocol {
     
     weak var view: HomeViewControllerProtocol?
@@ -45,7 +44,7 @@ final class HomePresenter: HomePresenterProtocol {
     }
     
     func didTapTodaysWordSection(word: String) {
-        router?.navigate(to: .searchDetail)
+        router?.navigate(to: .searchDetail(word: word))
     }
     
 }
@@ -68,8 +67,9 @@ extension HomePresenter: HomeInteractorOutputProtocol {
 
     }
     
-    func didFetchHomeData(error: any Error) {
+    func didFetchHomeData(error: EmptyViewTypes) {
         view?.hideLoading()
+        view?.displayError(with: error)
     }
     
 }

@@ -7,7 +7,7 @@
 
 import Foundation
 
-nonisolated enum HomeItemType: Hashable {
+nonisolated enum HomeItemTypes: Hashable {
     
     case todaysWord(WordModel)
     case trendingWords(ScoredWordModel)

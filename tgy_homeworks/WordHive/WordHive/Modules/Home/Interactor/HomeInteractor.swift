@@ -21,7 +21,7 @@ protocol HomeInteractorOutputProtocol: AnyObject {
     )
     
     func didFetchHomeData(
-        error: Error
+        error: EmptyViewTypes
     )
     
 }
@@ -65,7 +65,7 @@ final class HomeInteractor: HomeInteractorInputProtocol {
             } catch {
                 
                 await MainActor.run {
-                    presenter?.didFetchHomeData(error: error)
+                    presenter?.didFetchHomeData(error: .loadingDataFailed)
                 }
                 
             }
@@ -85,7 +85,7 @@ private extension HomeInteractor {
         )
         
         guard let todaysWord = words.first else {
-            throw HomeInteratorErrorTypes.failedToFetchTodaysWord
+            throw InteratorErrorTypes.failedToFetchTodaysWord
         }
                 
         return todaysWord
@@ -132,7 +132,7 @@ private extension HomeInteractor {
         
         guard let homophoneModel = homophones.first,
               let homophoneWord = homophoneModel.word else {
-            throw HomeInteratorErrorTypes.noHomophoneFound(word: word)
+            throw InteratorErrorTypes.noHomophoneFound(word: word)
         }
                 
         async let wordADefinitionTask: [WordModel] = service.performRequest(
@@ -147,7 +147,7 @@ private extension HomeInteractor {
         
         guard let wordA = wordADefinitions.first,
               let wordB = wordBDefinitions.first else {
-            throw HomeInteratorErrorTypes.noDefinitionFound(word: "\(word) or \(homophoneWord)")
+            throw InteratorErrorTypes.noDefinitionFound(word: "\(word) or \(homophoneWord)")
         }
                 
         let confusedWord = ConfusedWordsModel(wordA: wordA, wordB: wordB)

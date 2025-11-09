@@ -7,8 +7,9 @@
 
 import Foundation
 
-enum HomeInteratorErrorTypes: Error {
+enum InteratorErrorTypes: Error {
     case failedToFetchTodaysWord
     case noHomophoneFound(word: String)
     case noDefinitionFound(word: String)
+    case failedToFetchSearchedWord
 }

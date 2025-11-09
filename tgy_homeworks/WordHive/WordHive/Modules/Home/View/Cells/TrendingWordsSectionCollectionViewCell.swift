@@ -31,7 +31,7 @@ final class TrendingWordsSectionCollectionViewCell: UICollectionViewCell {
         let stackView = UIStackView(arrangedSubviews: [wordLabel, scoreLabel])
         stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .horizontal
-        stackView.distribution = .equalSpacing
+        stackView.spacing = 16
         stackView.alignment = .center
         return stackView
     }()

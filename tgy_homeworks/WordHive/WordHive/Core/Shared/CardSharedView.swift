@@ -7,8 +7,8 @@
 
 import UIKit
 
-class CardSharedView: UIView {
-
+final class CardSharedView: UIView {
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         
@@ -29,6 +29,10 @@ class CardSharedView: UIView {
         layer.shadowRadius = 8
         layer.shadowOpacity = 0.1
         
+    }
+    
+    func updateBackgroundColor(_ color: UIColor) {
+        backgroundColor = color
     }
     
 }
