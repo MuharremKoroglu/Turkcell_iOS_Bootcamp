@@ -1,4 +1,4 @@
-# 📱 TGY iOS Bootcamp — Homework & Projects Repository
+# 📱 Turkcell iOS Bootcamp — Homework & Projects Repository
 
 This repository contains all weekly homework assignments, algorithm exercises, and final projects completed throughout the ~4.5-month iOS development bootcamp organized by **Turkcell Geleceği Yazanlar (TGY)**.
 
